@@ -101,6 +101,16 @@ try {
       let last = -1;
       for (const i of iv) { if (!(i.length === 2 && i[0] < i[1] && i[0] > last && i[1] <= 1440)) err(`${tag} yard.hours[${d}]: bad interval ${JSON.stringify(i)} (minutes after midnight, in order)`); last = i[1]; }
     }
+    if (o.info === "yard" && o.yard && o.yard.periods) for (const p of o.yard.periods) {
+      const D = /^\d{4}-\d{2}-\d{2}$/;
+      if (!(p && D.test(p.from) && D.test(p.to) && p.from <= p.to && p.hours)) err(`${tag} yard.periods: each needs from/to "YYYY-MM-DD" (from <= to) and hours`);
+      else for (const d in p.hours) {
+        const v = p.hours[d], iv = Array.isArray(v[0]) ? v : [v];
+        if (!(d >= 0 && d <= 6)) err(`${tag} yard.periods hours: day ${d} must be 0–6 (0 = Sunday)`);
+        let last = -1;
+        for (const i of iv) { if (!(i.length === 2 && i[0] < i[1] && i[0] > last && i[1] <= 1440)) err(`${tag} yard.periods hours[${d}]: bad interval ${JSON.stringify(i)}`); last = i[1]; }
+      }
+    }
     if (o.info === "other" && !(o.other && o.other.tel && o.other.web)) err(`${tag} info "other" needs other: {tel, web}`);
     if (o.info === "other" && o.other) {
       const ICONS = ["bulky", "dso", "elektro", "bat", "chem", "textil", "olej", "bio"];

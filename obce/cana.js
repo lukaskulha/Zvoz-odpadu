@@ -17,6 +17,9 @@ OBCE.cana = {
   info: "yard",
   yard: {
     hours: { 3: [780, 1080], 6: [540, 990] }, /* weekday (0 = Sunday): [opens, closes] in minutes after midnight */
+    periods: [ /* winter hours (December–February), notice of the village of Čaňa */
+      { from: "2026-12-09", to: "2027-02-28", hours: { 3: [780, 960], 6: [540, 900] } }
+    ],
     map: "https://www.google.com/maps/search/?api=1&query=%C4%8Co%C5%88a+%C4%8COV+%C4%8Ca%C5%88a",
     tel: "+421556999206"
   },
@@ -35,7 +38,7 @@ OBCE.cana = {
       zd_acc_sub: "11 druhov odpadu",
       zd_acc_items: ["Papier a lepenka", "Sklo", "Kovové obaly", "Plasty", "Viacvrstvové obaly na báze lepenky", "Šatstvo a textílie", "Jedlé oleje a tuky", "Drevo", "Biologicky rozložiteľný odpad", "Objemný odpad", "Drobný stavebný odpad"],
       zd_rej_items: ["Komunálny odpad", "Elektroodpad", "Batérie a akumulátory", "Pneumatiky", "Lieky", "Chemikálie, farby a lepidlá", "Azbest a iný nebezpečný odpad", "Kuchynský bioodpad", "Odpad z podnikania"],
-      zd_foot: "Prevádzka od apríla 2026. Zdroj: prevádzkový poriadok zberného dvora, obec Čaňa. Vo sviatky poriadok hodiny neuvádza, overte na obecnom úrade. Telefón: +421 55 69 99 206.",
+      zd_foot: "Prevádzka od apríla 2026. Zdroj: prevádzkový poriadok zberného dvora a oznámenie o zimných hodinách (december – február), obec Čaňa. Vo sviatky poriadok hodiny neuvádza, overte na obecnom úrade. Telefón: +421 55 69 99 206.",
       foot_src: "Termíny sú prepísané zo zvozového kalendára 2026 pre Čaňu ({pdf}). Pri pochybnostiach platí oficiálny kalendár. Bezplatná linka KOSIT: 0800 156 748."
     },
     hu: {
@@ -46,7 +49,7 @@ OBCE.cana = {
       zd_acc_sub: "11 hulladéktípus",
       zd_acc_items: ["Papír és karton", "Üveg", "Fém csomagolás", "Műanyag", "Karton alapú többrétegű csomagolás", "Ruha és textil", "Étolaj és zsiradék", "Fa", "Biológiailag lebomló hulladék", "Lomhulladék", "Apró építési hulladék"],
       zd_rej_items: ["Kommunális hulladék", "Elektronikai hulladék", "Elemek és akkumulátorok", "Gumiabroncsok", "Gyógyszerek", "Vegyszerek, festékek és ragasztók", "Azbeszt és egyéb veszélyes hulladék", "Konyhai biohulladék", "Vállalkozási hulladék"],
-      zd_foot: "Üzemel 2026 áprilisától. Forrás: a hulladékudvar üzemeltetési szabályzata, Čaňa község. Az ünnepnapi nyitvatartást a szabályzat nem tartalmazza, érdeklődjön a községi hivatalban. Telefon: +421 55 69 99 206.",
+      zd_foot: "Üzemel 2026 áprilisától. Forrás: a hulladékudvar üzemeltetési szabályzata és a téli nyitvatartásról szóló közlemény (december – február), Čaňa község. Az ünnepnapi nyitvatartást a szabályzat nem tartalmazza, érdeklődjön a községi hivatalban. Telefon: +421 55 69 99 206.",
       foot_src: "Az időpontok a KOSIT Čaňa 2026-os szállítási naptárából származnak ({pdf}). Kétség esetén a hivatalos naptár az irányadó. A KOSIT ingyenes vonala: 0800 156 748."
     },
     en: {
@@ -57,7 +60,7 @@ OBCE.cana = {
       zd_acc_sub: "11 types of waste",
       zd_acc_items: ["Paper and cardboard", "Glass", "Metal packaging", "Plastics", "Multilayer cardboard-based packaging", "Clothing and textiles", "Cooking oils and fats", "Wood", "Biodegradable waste", "Bulky waste", "Small construction waste"],
       zd_rej_items: ["Mixed municipal waste", "E-waste", "Batteries and accumulators", "Tyres", "Medicines", "Chemicals, paints and glues", "Asbestos and other hazardous waste", "Kitchen bio-waste", "Business waste"],
-      zd_foot: "Open since April 2026. Source: the yard's operating rules, municipality of Čaňa. Holiday hours are not stated, please check with the municipal office. Phone: +421 55 69 99 206.",
+      zd_foot: "Open since April 2026. Source: the yard's operating rules and the notice on winter hours (December – February), municipality of Čaňa. Holiday hours are not stated, please check with the municipal office. Phone: +421 55 69 99 206.",
       foot_src: "Dates are transcribed from the KOSIT 2026 collection calendar for Čaňa ({pdf}). If in doubt, the official calendar applies. KOSIT free line: 0800 156 748."
     }
   }
