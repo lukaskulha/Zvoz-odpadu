@@ -220,11 +220,11 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 <script src="/obce/zdana.js"></script>
 <script src="/xmas.js"></script>
 <script>
-const APP_VERSION="v34";
+const APP_VERSION="v35";
 const BASE_URL="https://zvoz-odpadu.netlify.app/";
 /* ---- obec (village): data comes from obce/<id>.js; the address /<id>/ opens that village ---- */
-function obFromPath(){const s=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0];return OBCE[s]?s:null}
-function pickObec(){const p=obFromPath();if(p)return p;try{const q=new URLSearchParams(location.search).get("obec");if(OBCE[q])return q}catch(e){}try{const s=localStorage.getItem("obec");if(OBCE[s])return s}catch(e){}return null}
+function obFromPath(){const s=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0];return OBCE_ZOZNAM.includes(s)?s:null}
+function pickObec(){const p=obFromPath();if(p)return p;try{const q=new URLSearchParams(location.search).get("obec");if(OBCE_ZOZNAM.includes(q))return q}catch(e){}try{const s=localStorage.getItem("obec");if(OBCE_ZOZNAM.includes(s))return s}catch(e){}return null}
 function obPath(o){try{const w="/"+o+"/";if(location.pathname!=w)history.replaceState(null,"",w+location.search+location.hash)}catch(e){}}
 let obec=pickObec(),firstRun=!obec;if(!obec)obec=OBCE_ZOZNAM[0];
 if(!firstRun){try{localStorage.setItem("obec",obec)}catch(e){}obPath(obec)}
