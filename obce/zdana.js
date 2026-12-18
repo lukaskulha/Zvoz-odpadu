@@ -3,8 +3,9 @@
  * One file per village. To add a village: copy this file, change everything below,
  * add it to OBCE_ZOZNAM in obce/zoznam.js and run `node scripts/check-i18n.js`.
  *
- *  D      collection days: K = mixed waste, S = glass, P = paper, L = plastics & metals;
- *         each maps month number (1–12) to a list of days in 2026 (from the KOSIT PDF).
+ *  D      collection days by year (from the KOSIT PDFs): K = mixed waste, S = glass, P = paper,
+ *         L = plastics & metals; each maps month number (1–12) to a list of days.
+ *         New year: add a block for it (and its link in `pdf`); drop the old year once it is over.
  *  info   "yard"  = second tab is the collection yard (Zberný dvor), needs `yard` and zd_* texts
  *         "other" = second tab is "Other waste" (no yard), needs `other` and io_* texts
  *  t      village-specific texts in ALL languages (sk, hu, en); they override i18n.js
@@ -12,7 +13,10 @@
 OBCE.zdana = {
   name: { sk: "Ždaňa", hu: "Hernádzsadány", en: "Ždaňa" },
   color: "#7a4fb5",
-  pdf: "https://www.kosit.sk/wp-content/uploads/2025/12/Zdana.pdf",
+  pdf: { /* link to the KOSIT calendar for each year in D */
+    2026: "https://www.kosit.sk/wp-content/uploads/2025/12/Zdana.pdf",
+    2027: "https://www.kosit.sk/wp-content/uploads/2026/12/Zdana-2027.pdf"
+  },
   daySwitch: false,
   info: "yard",
   yard: {
@@ -29,10 +33,18 @@ OBCE.zdana = {
     tel: "+421556980021"
   },
   D: {
-    K: {1:[12,26],2:[9,23],3:[9,23],4:[6,20],5:[4,18],6:[1,15,29],7:[13,27],8:[10,24],9:[7,21],10:[5,19],11:[2,16,30],12:[14,28]},
-    S: {1:[15],3:[12],5:[7],7:[2],8:[29],9:[24],11:[19],12:[26]},
-    P: {2:[12],4:[9],6:[4],8:[27],10:[22],12:[17]},
-    L: {1:[1,29],2:[26],3:[26],4:[23],5:[21],6:[18],7:[16,30],8:[13],9:[10],10:[8],11:[5],12:[3]}
+    2026: {
+      K: {1:[12,26],2:[9,23],3:[9,23],4:[6,20],5:[4,18],6:[1,15,29],7:[13,27],8:[10,24],9:[7,21],10:[5,19],11:[2,16,30],12:[14,28]},
+      S: {1:[15],3:[12],5:[7],7:[2],8:[29],9:[24],11:[19],12:[26]},
+      P: {2:[12],4:[9],6:[4],8:[27],10:[22],12:[17]},
+      L: {1:[1,29],2:[26],3:[26],4:[23],5:[21],6:[18],7:[16,30],8:[13],9:[10],10:[8],11:[5],12:[3]}
+    },
+    2027: {
+      K: {1:[4,18],2:[1,15],3:[1,15,29],4:[12,26],5:[10,24],6:[7,21],7:[5,19],8:[2,16,30],9:[13,27],10:[11,25],11:[8,22],12:[6,20]},
+      S: {2:[17],3:[19],4:[14],6:[23],8:[18],9:[18],10:[13],12:[22]},
+      P: {1:[21],2:[27],4:[3],5:[27],7:[22],9:[4],10:[30],11:[27]},
+      L: {1:[28],2:[25],3:[25],4:[22],5:[20],6:[3,17],7:[15,29],8:[12],9:[9],10:[7],11:[4],12:[2]}
+    }
   },
   t: {
     sk: {
@@ -45,7 +57,7 @@ OBCE.zdana = {
       zd_acc_items: ["Objemný odpad (nábytok, sedačky, koberce – rozložené)", "Drobný stavebný odpad", "Použitý jedlý olej a tuky v uzavretej nádobe"],
       zd_rej_items: ["Papier, plasty, sklo a kovy – patria do triedeného zberu doma", "Elektroodpad – do predajne alebo pri zbere obce 2× ročne", "Batérie a akumulátory – pri zbere elektroodpadu 2× ročne", "Pneumatiky – k predajcovi pneumatík", "Lieky – do lekárne", "Odpad z podnikania"],
       zd_foot: "Zdroj: oznam obce Ždaňa „Kam s odpadom“ a VZN č. 50/2016. Pred cestou si hodiny radšej overte na obecnom úrade, tel. 055 698 00 21.",
-      foot_src: "Termíny sú prepísané zo zvozového kalendára 2026 pre Ždaňu ({pdf}). Pri pochybnostiach platí oficiálny kalendár. Bezplatná linka KOSIT: 0800 156 748."
+      foot_src: "Termíny sú prepísané zo zvozových kalendárov KOSIT pre Ždaňu ({pdf}). Pri pochybnostiach platí oficiálny kalendár. Bezplatná linka KOSIT: 0800 156 748."
     },
     hu: {
       zd_other_closed: "Szombaton 8:00 – 10:00 csak előzetes megbeszélés alapján, egyébként zárva.",
@@ -57,7 +69,7 @@ OBCE.zdana = {
       zd_acc_items: ["Lomhulladék (bútor, ülőgarnitúra, szőnyeg – szétszedve)", "Apró építési hulladék", "Használt étolaj és zsiradék zárt edényben"],
       zd_rej_items: ["Papír, műanyag, üveg és fém – otthon szelektíven gyűjtendő", "Elektronikai hulladék – az üzletbe vagy a község évi kétszeri gyűjtésére", "Elemek és akkumulátorok – az elektronikai hulladékkal évente kétszer", "Gumiabroncsok – a gumiabroncs-forgalmazóhoz", "Gyógyszerek – a gyógyszertárba", "Vállalkozási hulladék"],
       zd_foot: "Forrás: Ždaňa község „Hova a hulladékkal” tájékoztatója és az 50/2016. sz. rendelet. Indulás előtt érdemes a nyitvatartást a községi hivatalban ellenőrizni, tel. 055 698 00 21.",
-      foot_src: "Az időpontok a KOSIT Ždaňa (Hernádzsadány) 2026-os szállítási naptárából származnak ({pdf}). Kétség esetén a hivatalos naptár az irányadó. A KOSIT ingyenes vonala: 0800 156 748."
+      foot_src: "Az időpontok a KOSIT Ždaňa (Hernádzsadány) szállítási naptáraiból származnak ({pdf}). Kétség esetén a hivatalos naptár az irányadó. A KOSIT ingyenes vonala: 0800 156 748."
     },
     en: {
       zd_other_closed: "Saturday 8:00 – 10:00 only by arrangement with the village, otherwise closed.",
@@ -69,7 +81,7 @@ OBCE.zdana = {
       zd_acc_items: ["Bulky waste (furniture, sofas, carpets – taken apart)", "Small construction waste", "Used cooking oil and fat in a closed container"],
       zd_rej_items: ["Paper, plastics, glass and metal – sort them at home", "E-waste – to a shop or the village collection twice a year", "Batteries – with the e-waste collection twice a year", "Tyres – to a tyre dealer", "Medicines – to a pharmacy", "Business waste"],
       zd_foot: "Source: the village of Ždaňa notice “Where to take waste” and bylaw No. 50/2016. Better check the hours with the municipal office before you go, phone 055 698 00 21.",
-      foot_src: "Dates are transcribed from the KOSIT 2026 collection calendar for Ždaňa ({pdf}). If in doubt, the official calendar applies. KOSIT free line: 0800 156 748."
+      foot_src: "Dates are transcribed from the KOSIT collection calendars for Ždaňa ({pdf}). If in doubt, the official calendar applies. KOSIT free line: 0800 156 748."
     }
   }
 };

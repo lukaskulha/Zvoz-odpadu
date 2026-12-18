@@ -3,8 +3,9 @@
  * One file per village. To add a village: copy this file, change everything below,
  * add it to OBCE_ZOZNAM in obce/zoznam.js and run `node scripts/check-i18n.js`.
  *
- *  D      collection days: K = mixed waste, S = glass, P = paper, L = plastics & metals;
- *         each maps month number (1–12) to a list of days in 2026 (from the KOSIT PDF).
+ *  D      collection days by year (from the KOSIT PDFs): K = mixed waste, S = glass, P = paper,
+ *         L = plastics & metals; each maps month number (1–12) to a list of days.
+ *         New year: add a block for it (and its link in `pdf`); drop the old year once it is over.
  *  info   "yard"  = second tab is the collection yard (Zberný dvor), needs `yard` and zd_* texts
  *         "other" = second tab is "Other waste" (no yard), needs `other` and io_* texts
  *  t      village-specific texts in ALL languages (sk, hu, en); they override i18n.js
@@ -12,7 +13,10 @@
 OBCE.geca = {
   name: { sk: "Geča", hu: "Gecse", en: "Geča" },
   color: "#4d8f2f",
-  pdf: "https://www.kosit.sk/wp-content/uploads/2025/12/Geca.pdf",
+  pdf: { /* link to the KOSIT calendar for each year in D */
+    2026: "https://www.kosit.sk/wp-content/uploads/2025/12/Geca.pdf",
+    2027: "https://www.kosit.sk/wp-content/uploads/2026/12/Geca-2027.pdf"
+  },
   daySwitch: false,
   info: "other",
   other: {
@@ -22,10 +26,18 @@ OBCE.geca = {
     icons: ["bulky", "dso", "elektro", "bat", "chem", "textil", "olej", "bio"]
   },
   D: {
-    K: {1:[6,20],2:[3,17],3:[3,17,31],4:[14,28],5:[12,26],6:[9,23],7:[7,21],8:[4,18],9:[1,15,29],10:[13,27],11:[10,24],12:[8,22]},
-    S: {1:[3],3:[21],5:[2],7:[4],9:[5],10:[31]},
-    P: {1:[17],2:[14],3:[14],4:[18],5:[16],6:[13],7:[18],8:[15],9:[19],10:[17],11:[21],12:[19]},
-    L: {1:[10],2:[7],3:[7],4:[11],5:[9,30],6:[20],7:[11],8:[1,22],9:[12],10:[3,24],11:[14],12:[5]}
+    2026: {
+      K: {1:[6,20],2:[3,17],3:[3,17,31],4:[14,28],5:[12,26],6:[9,23],7:[7,21],8:[4,18],9:[1,15,29],10:[13,27],11:[10,24],12:[8,22]},
+      S: {1:[3],3:[21],5:[2],7:[4],9:[5],10:[31]},
+      P: {1:[17],2:[14],3:[14],4:[18],5:[16],6:[13],7:[18],8:[15],9:[19],10:[17],11:[21],12:[19]},
+      L: {1:[10],2:[7],3:[7],4:[11],5:[9,30],6:[20],7:[11],8:[1,22],9:[12],10:[3,24],11:[14],12:[5]}
+    },
+    2027: {
+      K: {1:[12,26],2:[9,23],3:[9,23],4:[6,20],5:[4,18],6:[1,15,29],7:[13,27],8:[10,24],9:[7,21],10:[5,19],11:[2,16,30],12:[14,28]},
+      S: {1:[30],3:[13],5:[1],7:[3],9:[4],10:[30]},
+      P: {1:[23],2:[20],3:[20],4:[24],5:[22],6:[12],7:[16],8:[13],9:[18],10:[15],11:[20],12:[18]},
+      L: {1:[9],2:[6],3:[6],4:[10],5:[8,29],6:[19],7:[10,31],8:[21],9:[11],10:[2,23],11:[13],12:[4]}
+    }
   },
   t: {
     sk: {
@@ -42,7 +54,7 @@ OBCE.geca = {
       io_call: "Zavolať",
       io_web: "Web obce",
       io_foot: "Zdroj: VZN obce Geča č. 2/2016 o nakladaní s komunálnymi odpadmi a drobnými stavebnými odpadmi v znení VZN č. 6/2022. Telefón obecného úradu: 055 699 98 21.",
-      foot_src: "Termíny sú prepísané zo zvozového kalendára 2026 pre Geču ({pdf}). Pri pochybnostiach platí oficiálny kalendár. Bezplatná linka KOSIT: 0800 156 748."
+      foot_src: "Termíny sú prepísané zo zvozových kalendárov KOSIT pre Geču ({pdf}). Pri pochybnostiach platí oficiálny kalendár. Bezplatná linka KOSIT: 0800 156 748."
     },
     hu: {
       io_badge: "Mobil gyűjtés",
@@ -58,7 +70,7 @@ OBCE.geca = {
       io_call: "Hívás",
       io_web: "Honlap",
       io_foot: "Forrás: Gecse község 2/2016. sz. általános érvényű rendelete a kommunális és apró építési hulladék kezeléséről, a 6/2022. sz. módosítással. A községi hivatal telefonszáma: 055 699 98 21.",
-      foot_src: "Az időpontok a KOSIT Gecse (Geča) 2026-os szállítási naptárából származnak ({pdf}). Kétség esetén a hivatalos naptár az irányadó. A KOSIT ingyenes vonala: 0800 156 748."
+      foot_src: "Az időpontok a KOSIT Gecse (Geča) szállítási naptáraiból származnak ({pdf}). Kétség esetén a hivatalos naptár az irányadó. A KOSIT ingyenes vonala: 0800 156 748."
     },
     en: {
       io_badge: "Pop-up collections",
@@ -74,7 +86,7 @@ OBCE.geca = {
       io_call: "Call",
       io_web: "Village website",
       io_foot: "Source: Geča bylaw (VZN) No. 2/2016 on municipal and small construction waste, as amended by VZN No. 6/2022. Municipal office phone: 055 699 98 21.",
-      foot_src: "Dates are transcribed from the KOSIT 2026 collection calendar for Geča ({pdf}). If in doubt, the official calendar applies. KOSIT free line: 0800 156 748."
+      foot_src: "Dates are transcribed from the KOSIT collection calendars for Geča ({pdf}). If in doubt, the official calendar applies. KOSIT free line: 0800 156 748."
     }
   }
 };

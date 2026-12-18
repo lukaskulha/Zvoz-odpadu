@@ -23,6 +23,8 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, "obce/zoznam.js"), "utf8"), ctx);
 for (const id of ctx.OBCE_ZOZNAM) vm.runInContext(fs.readFileSync(path.join(root, "obce", id + ".js"), "utf8"), ctx);
 const OBCE = ctx.OBCE, LIST = ctx.OBCE_ZOZNAM;
+// newest calendar year we have data for (titles and descriptions use it)
+const YEAR = Math.max(...LIST.flatMap((id) => Object.keys(OBCE[id].D).map(Number)));
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const names = LIST.map((id) => OBCE[id].name.sk);
@@ -67,27 +69,27 @@ const src = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
 // home page: choose your village
 fs.writeFileSync(path.join(dist, "index.html"), page(src, {
-  title: "Zvoz odpadu 2026 – " + names.join(", ") + " | kalendár KOSIT",
-  ogTitle: "Zvoz odpadu 2026 – " + names.join(", "),
-  name: "Zvoz odpadu 2026",
-  desc: "Kalendár zvozu odpadu KOSIT 2026 pre obce " + joinSk(names) + ": kedy sa vyváža komunálny odpad, sklo, papier a plasty, pripomienky do kalendára v mobile a čo kam patrí.",
+  title: "Zvoz odpadu " + YEAR + " – " + names.join(", ") + " | kalendár KOSIT",
+  ogTitle: "Zvoz odpadu " + YEAR + " – " + names.join(", "),
+  name: "Zvoz odpadu " + YEAR,
+  desc: "Kalendár zvozu odpadu KOSIT " + YEAR + " pre obce " + joinSk(names) + ": kedy sa vyváža komunálny odpad, sklo, papier a plasty, pripomienky do kalendára v mobile a čo kam patrí.",
   url: BASE, img: BASE + "og/og-image.png", area: names,
-}, "Kalendár zvozu odpadu KOSIT 2026 pre obce " + joinSk(names) + ". Na zobrazenie kalendára zapnite JavaScript."));
+}, "Kalendár zvozu odpadu KOSIT " + YEAR + " pre obce " + joinSk(names) + ". Na zobrazenie kalendára zapnite JavaScript."));
 
 // one page per village
 for (const id of LIST) {
   const o = OBCE[id], n = o.name.sk, yard = o.info === "yard";
-  const desc = "Zvoz odpadu v obci " + n + " 2026: kedy sa vyváža komunálny odpad, sklo, papier a plasty (KOSIT), pripomienky do kalendára v mobile" +
+  const desc = "Zvoz odpadu v obci " + n + " " + YEAR + ": kedy sa vyváža komunálny odpad, sklo, papier a plasty (KOSIT), pripomienky do kalendára v mobile" +
     (yard ? " a zberný dvor." : " a kam s objemným, elektro a iným odpadom.");
   fs.mkdirSync(path.join(dist, id), { recursive: true });
   fs.writeFileSync(path.join(dist, id, "index.html"), page(src, {
-    title: "Zvoz odpadu " + n + " 2026 – kalendár KOSIT, pripomienky" + (yard ? ", zberný dvor" : ""),
-    ogTitle: "Zvoz odpadu " + n + " 2026 – kalendár a pripomienky",
-    name: "Zvoz odpadu " + n + " 2026",
+    title: "Zvoz odpadu " + n + " " + YEAR + " – kalendár KOSIT, pripomienky" + (yard ? ", zberný dvor" : ""),
+    ogTitle: "Zvoz odpadu " + n + " " + YEAR + " – kalendár a pripomienky",
+    name: "Zvoz odpadu " + n + " " + YEAR,
     desc, url: BASE + id + "/",
     img: BASE + "og/" + (fs.existsSync(path.join(root, "og", id + ".png")) ? id : "og-image") + ".png",
     area: [n],
-  }, "Zvoz odpadu v obci " + n + " 2026 (KOSIT): komunálny odpad, sklo, papier a plasty podľa zvozového kalendára. Na zobrazenie kalendára zapnite JavaScript."));
+  }, "Zvoz odpadu v obci " + n + " " + YEAR + " (KOSIT): komunálny odpad, sklo, papier a plasty podľa zvozového kalendára. Na zobrazenie kalendára zapnite JavaScript."));
 }
 
 const today = new Date().toISOString().slice(0, 10);

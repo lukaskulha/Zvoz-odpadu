@@ -3,8 +3,9 @@
  * One file per village. To add a village: copy this file, change everything below,
  * add it to OBCE_ZOZNAM in obce/zoznam.js and run `node scripts/check-i18n.js`.
  *
- *  D      collection days: K = mixed waste, S = glass, P = paper, L = plastics & metals;
- *         each maps month number (1–12) to a list of days in 2026 (from the KOSIT PDF).
+ *  D      collection days by year (from the KOSIT PDFs): K = mixed waste, S = glass, P = paper,
+ *         L = plastics & metals; each maps month number (1–12) to a list of days.
+ *         New year: add a block for it (and its link in `pdf`); drop the old year once it is over.
  *  info   "yard"  = second tab is the collection yard (Zberný dvor), needs `yard` and zd_* texts
  *         "other" = second tab is "Other waste" (no yard), needs `other` and io_* texts
  *  t      village-specific texts in ALL languages (sk, hu, en); they override i18n.js
@@ -14,7 +15,10 @@
 OBCE.valaliky = {
   name: { sk: "Valaliky", hu: "Valaliky", en: "Valaliky" },
   color: "#c0631f",
-  pdf: "https://www.kosit.sk/wp-content/uploads/2025/12/Valaliky.pdf",
+  pdf: { /* link to the KOSIT calendar for each year in D */
+    2026: "https://www.kosit.sk/wp-content/uploads/2025/12/Valaliky.pdf",
+    2027: "https://www.kosit.sk/wp-content/uploads/2026/12/Valaliky-2027.pdf"
+  },
   daySwitch: false,
   info: "other",
   other: {
@@ -24,10 +28,18 @@ OBCE.valaliky = {
     icons: ["bulky", "dso", "elektro", "bat", "chem", "bio"]
   },
   D: {
-    K: {1:[14,28],2:[11,25],3:[11,25],4:[8,22],5:[6,20],6:[3,17],7:[1,15,29],8:[12,26],9:[9,23],10:[7,21],11:[4,18],12:[2,16,30]},
-    S: {1:[3],3:[7],5:[2],7:[4],9:[5],11:[7]},
-    P: {1:[17],2:[14],3:[14],4:[18],5:[16],6:[13],7:[18],8:[15],9:[19],10:[17],11:[21],12:[19]},
-    L: {1:[10],2:[7,28],3:[21],4:[11],5:[9,30],6:[20],7:[11],8:[1,22],9:[12],10:[3,24],11:[14],12:[5]}
+    2026: {
+      K: {1:[14,28],2:[11,25],3:[11,25],4:[8,22],5:[6,20],6:[3,17],7:[1,15,29],8:[12,26],9:[9,23],10:[7,21],11:[4,18],12:[2,16,30]},
+      S: {1:[3],3:[7],5:[2],7:[4],9:[5],11:[7]},
+      P: {1:[17],2:[14],3:[14],4:[18],5:[16],6:[13],7:[18],8:[15],9:[19],10:[17],11:[21],12:[19]},
+      L: {1:[10],2:[7,28],3:[21],4:[11],5:[9,30],6:[20],7:[11],8:[1,22],9:[12],10:[3,24],11:[14],12:[5]}
+    },
+    2027: {
+      K: {1:[6,20],2:[3,17],3:[3,17,31],4:[14,28],5:[12,26],6:[9,23],7:[7,21],8:[4,18],9:[1,15,29],10:[13,27],11:[10,24],12:[8,22]},
+      S: {1:[23],3:[27],5:[22],7:[24],9:[25],11:[27]},
+      P: {1:[16],2:[13],3:[13],4:[17],5:[15],6:[12],7:[17],8:[14],9:[18],10:[16],11:[20],12:[18]},
+      L: {1:[9],2:[6,27],3:[20],4:[10],5:[8,29],6:[19],7:[10,31],8:[21],9:[11],10:[2,23],11:[13],12:[4]}
+    }
   },
   t: {
     sk: {
@@ -51,7 +63,7 @@ OBCE.valaliky = {
       io_call: "Zavolať",
       io_web: "Web obce",
       io_foot: "Zdroj: web obce Valaliky (kalendár zberu odpadov, oznamy o zbere objemného a zeleného odpadu) a Program odpadového hospodárstva obce. Telefón obecného úradu: 055 699 98 04.",
-      foot_src: "Termíny sú prepísané zo zvozového kalendára 2026 pre Valaliky ({pdf}). Pri pochybnostiach platí oficiálny kalendár. Bezplatná linka KOSIT: 0800 156 748."
+      foot_src: "Termíny sú prepísané zo zvozových kalendárov KOSIT pre Valaliky ({pdf}). Pri pochybnostiach platí oficiálny kalendár. Bezplatná linka KOSIT: 0800 156 748."
     },
     hu: {
       io_badge: "Gyűjtések",
@@ -74,7 +86,7 @@ OBCE.valaliky = {
       io_call: "Hívás",
       io_web: "Honlap",
       io_foot: "Forrás: Valaliky község honlapja (hulladékgyűjtési naptár, a lom- és zöldhulladék-gyűjtésről szóló közlemények) és a község hulladékgazdálkodási programja. A községi hivatal telefonszáma: 055 699 98 04.",
-      foot_src: "Az időpontok a KOSIT Valaliky 2026-os szállítási naptárából származnak ({pdf}). Kétség esetén a hivatalos naptár az irányadó. A KOSIT ingyenes vonala: 0800 156 748."
+      foot_src: "Az időpontok a KOSIT Valaliky szállítási naptáraiból származnak ({pdf}). Kétség esetén a hivatalos naptár az irányadó. A KOSIT ingyenes vonala: 0800 156 748."
     },
     en: {
       io_badge: "Collections",
@@ -97,7 +109,7 @@ OBCE.valaliky = {
       io_call: "Call",
       io_web: "Village website",
       io_foot: "Source: the Valaliky village website (waste collection calendar, notices about bulky and green waste collections) and the village waste management programme. Municipal office phone: 055 699 98 04.",
-      foot_src: "Dates are transcribed from the KOSIT 2026 collection calendar for Valaliky ({pdf}). If in doubt, the official calendar applies. KOSIT free line: 0800 156 748."
+      foot_src: "Dates are transcribed from the KOSIT collection calendars for Valaliky ({pdf}). If in doubt, the official calendar applies. KOSIT free line: 0800 156 748."
     }
   }
 };

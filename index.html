@@ -2,8 +2,8 @@
 <html lang="sk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--meta: generated per page by scripts/build.js, edit there-->
-<title>Zvoz odpadu 2026 – kalendár KOSIT</title>
-<meta name="description" content="Kalendár zvozu odpadu KOSIT 2026, pripomienky do kalendára v mobile a čo kam patrí.">
+<title>Zvoz odpadu 2027 – kalendár KOSIT</title>
+<meta name="description" content="Kalendár zvozu odpadu KOSIT 2027, pripomienky do kalendára v mobile a čo kam patrí.">
 <!--/meta-->
 <script>window.__bip=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;var p=localStorage.getItem("palette");if(p==="lavender"||p==="teal")document.documentElement.dataset.palette=p}catch(e){}</script>
@@ -37,7 +37,7 @@ h1{font-size:22px;margin:4px 0 2px}.sub{color:var(--mut);margin:0;font-size:14px
 .go[aria-disabled="true"]{background:var(--in);color:var(--mut)}.hint{font-size:12px;color:var(--mut);margin:8px 0 0;text-align:center}
 svg{flex:none}#rem{margin-bottom:12px}.rr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px}.rl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);width:122px}.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{border:1px solid var(--bd2);border-radius:999px;padding:7px 13px;background:transparent;color:var(--tx);font:inherit;font-size:14px}.pill[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--bt);font-weight:600}
 .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.nav button{background:var(--card);color:var(--tx);border:1px solid var(--bd2);border-radius:10px;width:44px;height:40px;font-size:20px}.nav span{font-size:18px;font-weight:600}
+.nav button{background:var(--card);color:var(--tx);border:1px solid var(--bd2);border-radius:10px;width:44px;height:40px;font-size:20px}.nav span{font-size:18px;font-weight:600}.nav button:disabled{opacity:.35}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:9px 4px;text-align:center}.cal i{font-style:normal;font-size:12px;color:var(--mut);padding:4px 0}
 .cal u{text-decoration:none;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;font-size:15px;margin:0 auto;width:100%;max-width:32px}
 .cal u.on{background:var(--col);color:var(--ont);font-weight:700}.cal u.t{outline:3px solid var(--red);outline-offset:2px;font-weight:700}
@@ -160,7 +160,7 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 .wel .hc{justify-content:center;margin:0 0 18px}
 .wlang{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:0 0 18px}.wlang button{display:flex;align-items:center;gap:6px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 10px 5px 6px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.wlang button[aria-checked="true"]{border-color:var(--btn);background:color-mix(in srgb,var(--btn) 10%,var(--card));font-weight:600}.wlang .flag{width:20px;height:14px}
 </style></head><body><main class="w">
-<noscript><div><p>Kalendár zvozu odpadu KOSIT 2026. Na zobrazenie kalendára zapnite JavaScript.</p></div></noscript>
+<noscript><div><p>Kalendár zvozu odpadu KOSIT 2027. Na zobrazenie kalendára zapnite JavaScript.</p></div></noscript>
 
 <div class="hd"><div class="xmas-snow" id="xmas-snow" aria-hidden="true" hidden></div><div><div class="obr"><button type="button" class="obb" id="obb" aria-haspopup="dialog"></button><button type="button" class="xmas-cd" id="xmas-cd" hidden></button></div><h1 id="h1" data-i18n="h1_zv"></h1><p class="sub" id="sub" data-i18n="sub_zv">Zvozový kalendár spoločnosti KOSIT a.s.</p></div>
 <div class="hc"><div class="seg th" id="th" role="group" data-i18n-aria="theme_label"><button data-m="auto" data-i18n="theme_auto"></button><button data-m="light" data-i18n="theme_light"></button><button data-m="dark" data-i18n="theme_dark"></button></div>
@@ -220,7 +220,7 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 <script src="/obce/zdana.js"></script>
 <script src="/xmas.js"></script>
 <script>
-const APP_VERSION="v35";
+const APP_VERSION="v36";
 const BASE_URL="https://zvoz-odpadu.netlify.app/";
 /* ---- obec (village): data comes from obce/<id>.js; the address /<id>/ opens that village ---- */
 function obFromPath(){const s=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0];return OBCE_ZOZNAM.includes(s)?s:null}
@@ -229,7 +229,12 @@ function obPath(o){try{const w="/"+o+"/";if(location.pathname!=w)history.replace
 let obec=pickObec(),firstRun=!obec;if(!obec)obec=OBCE_ZOZNAM[0];
 if(!firstRun){try{localStorage.setItem("obec",obec)}catch(e){}obPath(obec)}
 const OB=()=>OBCE[obec];
-let D=JSON.parse(JSON.stringify(OB().D));
+/* ---- collection days: obce/<id>.js has D[year][type][month]=[days]; in the app D[type][year*100+month]=[days] ---- */
+const YRS=o=>Object.keys(OBCE[o||obec].D).map(Number).sort((a,b)=>a-b);
+function YR(o){const y=YRS(o);return Math.min(Math.max(new Date().getFullYear(),y[0]),y[y.length-1])} /* this year, within the years we have data for */
+function flat(o){const r={K:{},S:{},P:{},L:{}},s=OBCE[o||obec].D;for(const y in s)for(const k in r)for(const m in s[y][k]||{})r[k][y*100+ +m]=s[y][k][m].slice();return r}
+const ckDate=(c,d)=>new Date(c/100|0,c%100-1,d);
+let D=flat();
 const TYPES=["K","S","P","L"],LANGS=["sk","hu","en"];
 /* ---- i18n: all user-visible text comes from i18n.js via T()/TP() ---- */
 function pickLang(){try{const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q}catch(e){}
@@ -238,7 +243,7 @@ const l=String((navigator.languages&&navigator.languages[0])||navigator.language
 let lang=pickLang();
 function obName(o){const n=OBCE[o||obec].name;return n[lang]||n.sk}
 function T(k,p){const ot=OB().t||{},ov=ot[lang]||{};let v=ov[k]!==undefined?ov[k]:I18N[lang]&&I18N[lang][k];if(v===undefined){v=(ot.sk||{})[k];if(v===undefined)v=I18N.sk[k];try{console.warn("i18n: missing",lang,k)}catch(e){}}if(v===undefined)return k;
-if(typeof v=="string"){p=Object.assign({obec:obName()},p);v=v.replace(/\{(\w+)\}/g,(m,x)=>p[x]!==undefined?p[x]:m)}return v}
+if(typeof v=="string"){p=Object.assign({obec:obName(),y:YR()},p);v=v.replace(/\{(\w+)\}/g,(m,x)=>p[x]!==undefined?p[x]:m)}return v}
 function TP(k,n){const f=T(k);return (Array.isArray(f)?f[I18N_PLURAL[lang](n)]:String(f)).replace("{n}",n)}
 const N=k=>T("type_"+k),NF=k=>T("typeFull_"+k),NS=k=>T("typeShort_"+k);
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
@@ -262,33 +267,36 @@ try{const v=localStorage.getItem("rm");if(v!==null){const f=v.split(",").filter(
 try{const q=new URLSearchParams(location.search),d=q.get("d"),t=q.get("t");if(OB().daySwitch&&(d=="t"||d=="f"))kdv=d;if(t!==null)for(const k in sel)sel[k]=t.includes(k)?1:0;const r=q.get("r");if(r!==null)rs=new Set(r.split(",").filter(x=>R.some(y=>y[0]==x)))}catch(e){}
 {const seen={};rs=new Set([...rs].filter(id=>{const g=R.find(y=>y[0]==id)[1];return seen[g]?false:(seen[g]=1)}))}
 function tick(){now=new Date();t0=new Date(now.getFullYear(),now.getMonth(),now.getDate())}tick();
-if(now.getFullYear()==2026)cur=now.getMonth();
-function setK(v){D.K={};for(const m in KT){const a=KT[m],b=a.map(d=>d+1);D.K[m]=v=="f"?b:a}}
-function dates(k){const r=[];for(const m in D[k])D[k][m].forEach(d=>r.push(new Date(2026,m-1,d)));return r.sort((a,b)=>a-b)}
+/* cur = shown month as year*12+month(0–11), kept within the years we have data for */
+function curFit(c){const y=YRS();return Math.min(Math.max(c,y[0]*12),y[y.length-1]*12+11)}
+const CK=()=>(cur/12|0)*100+cur%12+1;
+cur=curFit(now.getFullYear()*12+now.getMonth());
+function setK(v){D.K={};for(const c in KT)for(const d of KT[c]){const t=ckDate(c,d+(v=="f"?1:0)),x=t.getFullYear()*100+t.getMonth()+1;(D.K[x]=D.K[x]||[]).push(t.getDate())}} /* Friday = Thursday + 1 day, also across a month end */
+function dates(k){const r=[];for(const c in D[k])D[k][c].forEach(d=>r.push(ckDate(c,d)));return r.sort((a,b)=>a-b)}
 const pad=n=>String(n).padStart(2,"0"),esc=x=>x.replace(/[\\;,]/g,m=>"\\"+m);
 const wk=x=>{const y=new Date(x);y.setDate(y.getDate()-(y.getDay()+6)%7);return +y};
 function renderNext(){
 $("next").innerHTML=TYPES.map(k=>{const d=dates(k).find(x=>x>=t0);let h,c="",a="";
-if(!d)h='<div class="d">—</div><small>'+T("no_more")+'</small>';
+if(!d)h='<div class="d">—</div><small>'+T("no_more",{y:YRS().pop()})+'</small>';
 else{const n=Math.round((d-t0)/864e5);h='<div class="d">'+(n==0?T("today"):n==1?T("tomorrow"):TP("in_days",n))+'</div><small>'+fmtDate(d,{weekday:"long",day:"numeric",month:"long"})+'</small>';
 if(n<=1){c=" r";a='<div class="alr">'+ic(WARN,13)+(n==0?T("alert_today"):T("alert_tomorrow"))+'</div>'}else if(wk(d)==wk(t0)){c=" y";a='<div class="alr">'+ic(WARN,13)+T("alert_week")+"</div>"}}
 const sw=OB().daySwitch&&k=="K"?'<span class="tsw" role="group" aria-label="'+T("day_switch_label")+'">'+[["t","thu"],["f","fri"]].map(o=>'<button data-v="'+o[0]+'" aria-label="'+T(o[1])+'" aria-pressed="'+(kdv==o[0])+'">'+T(o[1]+"_short")+'</button>').join("")+'</span>':"";
 return '<div class="nx'+c+'" style="--col:var(--'+k+')">'+a+'<b><span class="dt"></span>'+(k=="K"?NS(k):N(k))+sw+'</b>'+h+'</div>'}).join("")}
-function render(){const m=cur+1;$("mt").textContent=T("month_title",{m:T("months")[cur]});
+function render(){const y=cur/12|0,mi=cur%12,m=CK();$("mt").textContent=T("month_title",{m:T("months")[mi],y});$("pv").disabled=curFit(cur-1)==cur;$("nx").disabled=curFit(cur+1)==cur;
 let h=T("wd_short").map(x=>"<i>"+x+"</i>").join("");
-const off=(new Date(2026,cur,1).getDay()+6)%7,len=new Date(2026,m,0).getDate();
+const off=(new Date(y,mi,1).getDay()+6)%7,len=new Date(y,mi+1,0).getDate();
 for(let i=0;i<off;i++)h+="<u></u>";
-for(let d=1;d<=len;d++){const k=TYPES.find(k=>(D[k][m]||[]).includes(d));const t=now.getFullYear()==2026&&now.getMonth()==cur&&now.getDate()==d,s=k&&selD&&selD.m==m&&selD.d==d;
-h+='<u class="'+(k?"on":"")+(t?" t":"")+(s?" sel":"")+'"'+(k?' role="button" tabindex="0" data-d="'+d+'" aria-expanded="'+!!s+'" aria-label="'+fmtDate(new Date(2026,m-1,d),{weekday:"long",day:"numeric",month:"long"})+', '+NF(k)+'" style="--col:var(--'+k+');--ont:var(--'+k+'t)"':"")+">"+d+"</u>"}
+for(let d=1;d<=len;d++){const k=TYPES.find(k=>(D[k][m]||[]).includes(d));const t=now.getFullYear()==y&&now.getMonth()==mi&&now.getDate()==d,s=k&&selD&&selD.m==m&&selD.d==d;
+h+='<u class="'+(k?"on":"")+(t?" t":"")+(s?" sel":"")+'"'+(k?' role="button" tabindex="0" data-d="'+d+'" aria-expanded="'+!!s+'" aria-label="'+fmtDate(new Date(y,mi,d),{weekday:"long",day:"numeric",month:"long"})+', '+NF(k)+'" style="--col:var(--'+k+');--ont:var(--'+k+'t)"':"")+">"+d+"</u>"}
 const ce=$("cal");ce.innerHTML=h;if(calDir){ce.style.setProperty("--dx",(calDir*18)+"px");ce.classList.remove("sw");void ce.offsetWidth;ce.classList.add("sw");calDir=0}
 drawDay();
-$("ml").innerHTML=TYPES.filter(k=>D[k][m]).map(k=>'<div style="--col:var(--'+k+')"><span class="dt"></span><span><b>'+N(k)+':</b> '+D[k][m].map(d=>fmtDate(new Date(2026,m-1,d),{day:"numeric",month:"numeric"})).join(", ")+'</span></div>').join("")}
+$("ml").innerHTML=TYPES.filter(k=>D[k][m]).map(k=>'<div style="--col:var(--'+k+')"><span class="dt"></span><span><b>'+N(k)+':</b> '+D[k][m].map(d=>fmtDate(new Date(y,mi,d),{day:"numeric",month:"numeric"})).join(", ")+'</span></div>').join("")}
 /* ---- day detail: tap a collection day in the calendar ---- */
 let selD=null,calDir=0,dayAnim=false;
-function drawDay(){const w=$("cdw"),o=$("cdo"),m=cur+1,anim=dayAnim;dayAnim=false;
+function drawDay(){const w=$("cdw"),o=$("cdo"),m=CK(),anim=dayAnim;dayAnim=false;
 const k=selD&&selD.m==m?TYPES.find(k=>(D[k][m]||[]).includes(selD.d)):null;
 if(!k){w.classList.remove("open");$("cdx").hidden=false;return}
-$("cdx").hidden=true;const dt=new Date(2026,m-1,selD.d),n=Math.round((dt-t0)/864e5);
+$("cdx").hidden=true;const dt=ckDate(m,selD.d),n=Math.round((dt-t0)/864e5);
 const rel=n<0?T("day_past"):n==0?T("today"):n==1?T("tomorrow"):TP("in_days",n);
 let i=0;const chip=(x,c)=>'<span class="cdc '+c+'" style="--i:'+(i++)+'">'+x+'</span>';
 o.innerHTML='<div class="cdd'+(anim?"":" na")+'" style="--c:var(--'+k+');--ct:var(--'+k+'t);--ox:'+(selD.ox||"50%")+'"><div class="cdh"><span class="cdi">'+ic(DI[k],22)+'</span><div><b>'+NF(k)+'</b><small>'+fmtDate(dt,{weekday:"long",day:"numeric",month:"long"})+' · '+rel+'</small></div><button type="button" class="cdcl" id="cdcl" aria-label="'+T("close")+'">'+ic(XMARK,18)+'</button></div>'+
@@ -299,9 +307,9 @@ if(anim)requestAnimationFrame(()=>w.classList.add("open"));else w.classList.add(
 $("cdcl").onclick=closeDay}
 function closeDay(){const d=selD&&selD.d;selD=null;$("cdw").classList.remove("open");setTimeout(()=>{render();const u=d&&$("cal").querySelector('u[data-d="'+d+'"]');if(u)u.focus({preventScroll:true})},300)}
 function pickDay(u){const d=+u.dataset.d;u.classList.remove("rip");void u.offsetWidth;u.classList.add("rip");
-if(selD&&selD.m==cur+1&&selD.d==d){closeDay();return}
+if(selD&&selD.m==CK()&&selD.d==d){closeDay();return}
 const ox=Math.round((u.offsetLeft+u.offsetWidth/2)/$("cal").offsetWidth*100)+"%";
-selD={m:cur+1,d,ox};setTimeout(()=>{dayAnim=true;render()},120)}
+selD={m:CK(),d,ox};setTimeout(()=>{dayAnim=true;render()},120)}
 function remHTML(){return [["p","rem_before"],["d","rem_on"]].map(g=>'<div class="rr"><span class="rl">'+ic(BELL,14)+T(g[1])+'</span><span class="pills">'+R.filter(r=>r[1]==g[0]).map(r=>'<button class="pill" data-r="'+r[0]+'" aria-pressed="'+rs.has(r[0])+'">'+r[2]+'</button>').join("")+"</span></div>").join("")}
 function drawOpts(){let tot=0;$("rem").innerHTML=remHTML();
 $("chips").innerHTML=TYPES.map(k=>{const c=dates(k).filter(x=>x>=t0).length;if(sel[k])tot+=c;
@@ -368,7 +376,7 @@ if(!y){$("pd").className="tp";$("pd").textContent=T("io_badge");$("zlink").inner
 const z=zStatus();$("pd").className="tp "+(z.s=="o"?"g":z.s=="w"?"y":"");$("pd").textContent=T(z.s=="o"?"zd_open":z.s=="w"?"zd_closing":"zd_closed");
 $("zlink").innerHTML=ic(ZI.pin,20)+'<span><b>'+T("tab_zd")+'</b> · '+z.t+(z.d?" · "+z.d:"")+'</span>'}
 function drawGuide(){$("guide").innerHTML=TYPES.map(k=>'<details><summary style="--col:var(--'+k+')"><span class="dt"></span>'+NF(k)+'</summary><p><b>'+T("guide_yes")+'</b> '+T("guide_"+k+"_yes").join(", ")+'.</p><p><b>'+T("guide_no")+'</b> '+T("guide_"+k+"_no").join(", ")+'.</p></details>').join("")}
-function drawFooter(){$("fsrc").innerHTML=T("foot_src",{pdf:'<a href="'+OB().pdf+'">'+T("pdf_link")+'</a>'});$("fver").textContent=T("foot_ver",{v:APP_VERSION})}
+function drawFooter(){$("fsrc").innerHTML=T("foot_src",{pdf:T("pdf_link")+": "+YRS().map(y=>'<a href="'+OB().pdf[y]+'">'+y+'</a>').join(", ")});$("fver").textContent=T("foot_ver",{v:APP_VERSION})}
 function applyStatic(){document.documentElement.lang=lang;document.title=T(firstRun?"doc_title_root":"doc_title");
 const skip=isYard()?"#v-io":"#v-zd"; /* texts of the other kind of second tab do not exist for this village */
 document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=e.closest(skip)?"":T(e.dataset.i18n)});
@@ -387,7 +395,7 @@ $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)setView(b.dataset.
 $("zlink").onclick=()=>setView("zd",true);
 function refresh(){tick();renderNext();render();drawOpts();renderZd();drawZl()}
 function sched(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,1,0);setTimeout(()=>{refresh();sched()},t-n)}
-$("pv").onclick=()=>{cur=(cur+11)%12;selD=null;calDir=-1;render()};$("nx").onclick=()=>{cur=(cur+1)%12;selD=null;calDir=1;render()};
+$("pv").onclick=()=>{cur=curFit(cur-1);selD=null;calDir=-1;render()};$("nx").onclick=()=>{cur=curFit(cur+1);selD=null;calDir=1;render()};
 $("cal").onclick=e=>{const u=e.target.closest("u.on");if(u)pickDay(u)};
 $("cal").onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("u.on")){e.preventDefault();pickDay(e.target)}};
 $("rem").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.r;if(rs.has(id))rs.delete(id);else{const g=R.find(y=>y[0]==id)[1];R.forEach(r=>{if(r[1]==g)rs.delete(r[0])});rs.add(id)}try{localStorage.setItem("rm",[...rs].join(","))}catch(x){}drawOpts()};
@@ -395,7 +403,7 @@ $("th").onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(m)setTheme(m
 $("next").onclick=e=>{const b=e.target.closest(".tsw button");if(!b)return;const v=b.dataset.v;kdv=v;try{localStorage.setItem("kd",v)}catch(x){}setK(v);refresh()};
 $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel[b.dataset.k]=sel[b.dataset.k]?0:1;drawOpts()};
 $("ics").onclick=()=>{if(!rs.size)return;const t=makeIcs();if(!t)return;
-const u=URL.createObjectURL(new Blob([t],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="zvoz-odpadu-"+obec+"-2026.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+const u=URL.createObjectURL(new Blob([t],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="zvoz-odpadu-"+obec+"-"+YRS().filter(y=>y>=YR()).join("-")+".ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 applyStatic();drawLang();drawFooter();drawGuide();
 setTheme(document.documentElement.dataset.theme||"auto",false);
 setK(kdv);renderNext();render();drawOpts();initZd();drawZl();setView(location.hash=="#zberny-dvor"||location.hash=="#iny-odpad"?"zd":"zv",false);sched();
@@ -465,13 +473,13 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"){$("insh").hidden=tru
 instRefresh();
 /* ---- obec (village): header button, picker sheet and the first-run screen ---- */
 const PIN='<path d="M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>';
-function obNext(o){const d=OBCE[o].D;let best=null,bk=null;for(const k of TYPES)for(const m in d[k])for(const x of d[k][m]){const dt=new Date(2026,m-1,x);if(dt>=t0&&(!best||dt<best)){best=dt;bk=k}}
+function obNext(o){const d=flat(o);let best=null,bk=null;for(const k of TYPES)for(const c in d[k])for(const x of d[k][c]){const dt=ckDate(c,x);if(dt>=t0&&(!best||dt<best)){best=dt;bk=k}}
 if(!best)return null;const n=Math.round((best-t0)/864e5);return {k:bk,t:(n==0?T("today_cap"):n==1?T("tomorrow_cap"):TP("in_days",n))+" · "+NS(bk)}}
-function obCards(){return OBCE_ZOZNAM.filter(o=>OBCE[o]).map(o=>{const nx=obNext(o),on=o==obec&&!firstRun;return '<button type="button" class="obc" role="radio" data-ob="'+o+'" aria-checked="'+on+'"><span class="obm" style="--oc:'+OBCE[o].color+'">'+obName(o)[0]+'</span><span class="obt"><b>'+obName(o)+'</b><small>KOSIT 2026</small>'+(nx?'<span class="obn" style="--col:var(--'+nx.k+')"><i></i>'+T("obec_next",{x:nx.t})+'</span>':'')+'</span>'+(on?ic(CHECK,20).replace("<svg",'<svg class="ck"'):'')+'</button>'}).join("")}
+function obCards(){return OBCE_ZOZNAM.filter(o=>OBCE[o]).map(o=>{const nx=obNext(o),on=o==obec&&!firstRun;return '<button type="button" class="obc" role="radio" data-ob="'+o+'" aria-checked="'+on+'"><span class="obm" style="--oc:'+OBCE[o].color+'">'+obName(o)[0]+'</span><span class="obt"><b>'+obName(o)+'</b><small>KOSIT '+YRS(o).filter(y=>y>=YR(o)).join(", ")+'</small>'+(nx?'<span class="obn" style="--col:var(--'+nx.k+')"><i></i>'+T("obec_next",{x:nx.t})+'</span>':'')+'</span>'+(on?ic(CHECK,20).replace("<svg",'<svg class="ck"'):'')+'</button>'}).join("")}
 function drawObec(){$("obb").innerHTML=ic(PIN,15)+'<span>'+obName()+'</span>'+ic('<path d="M6 9l6 6l6-6"/>',14);$("obb").setAttribute("aria-label",T("obec_label")+": "+obName());
 if(!$("obsh").hidden)$("obshl").innerHTML=obCards();if(!$("wel").hidden){$("well").innerHTML=obCards();drawWelLang()}}
 function setObec(o,quiet){const ch=o!=obec||firstRun;obec=o;firstRun=false;try{localStorage.setItem("obec",o)}catch(e){}obPath(o);
-D=JSON.parse(JSON.stringify(OB().D));KT=D.K;if(!OB().daySwitch)kdv="t";setK(kdv);selD=null;APP_URL=BASE_URL+o+"/";
+D=flat();KT=D.K;cur=curFit(cur);if(!OB().daySwitch)kdv="t";setK(kdv);selD=null;APP_URL=BASE_URL+o+"/";
 applyStatic();drawFooter();drawGuide();drawZdStatic();setView(view,false);refresh();drawPal();drawLang();drawObec();
 if(ch){gcEv("/"+o,obName(o),false);if(!quiet)toast(T("obec_changed",{x:obName(o)}))}}
 function obSheet(o){$("obshl").innerHTML=obCards();$("obsh").hidden=!o;if(o)$("obshx").focus();else $("obb").focus()}
