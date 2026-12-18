@@ -112,6 +112,7 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 .in-tx{flex:1;min-width:0}.in-tx b{display:block;font-size:14px;line-height:1.25}.in-tx small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .in-go{flex:none;border:0;border-radius:10px;background:var(--btn);color:var(--bt);font:inherit;font-size:14px;font-weight:600;padding:9px 14px;cursor:pointer}
 .in-x{flex:none;display:flex;border:0;background:transparent;color:var(--mut);padding:6px;border-radius:8px;cursor:pointer}.in-x:hover{background:var(--in)}
+.yn{align-items:flex-start;margin:14px 0 0}.yn-i{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--btn);color:var(--bt)}.yn-go{margin-top:8px;padding:7px 12px;font-size:13px}
 .in-now{width:100%;padding:14px;font-size:16px;display:block;text-align:center;text-decoration:none;box-sizing:border-box}
 .in-fl{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--btn);font:inherit;font-size:13px;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .in-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;animation:in-fade .2s ease}
@@ -170,6 +171,7 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 <div class="in-bn" id="inbn" hidden><svg class="in-ico" width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#4d8f2f"/><rect x="42" y="22" width="16" height="7" rx="3.5" fill="#fff"/><rect x="25" y="28" width="50" height="8" rx="4" fill="#fff"/><path d="M30 40h40l-3.5 40a4 4 0 0 1-4 3.5H37.5a4 4 0 0 1-4-3.5z" fill="#fff"/><rect x="36" y="47" width="6" height="28" rx="3" fill="#6b7280"/><rect x="44" y="47" width="6" height="28" rx="3" fill="#4d8f2f"/><rect x="52" y="47" width="6" height="28" rx="3" fill="#2f5fd0"/><rect x="60" y="47" width="6" height="28" rx="3" fill="#e0b030"/></svg><div class="in-tx"><b data-i18n="inst_title"></b><small data-i18n="inst_sub"></small></div><button type="button" class="in-go" id="ingo" data-i18n="inst_btn"></button><button type="button" class="in-x" id="inx" data-i18n-aria="close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="seg tabs" id="tabs" role="tablist" data-i18n-aria="tabs_label"><button role="tab" data-v="zv" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg><span data-i18n="tab_zv"></span><em class="tp" id="pz"></em></button><button role="tab" data-v="zd" aria-selected="false"><svg id="tzdi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><span id="tzdl"></span><em class="tp" id="pd"></em></button></div>
 <section id="v-zv">
+<div class="in-bn yn" id="ynb" role="status" hidden><span class="yn-i" id="yni"></span><div class="in-tx"><b id="ynt"></b><small id="yns"></small><button type="button" class="in-go yn-go" id="yngo"></button></div><button type="button" class="in-x" id="ynx"></button></div>
 <div class="lb" data-i18n="sec_next"></div><div class="g" id="next"></div>
 <button class="zlink" id="zlink" type="button"></button>
 <div class="lb" data-i18n="sec_cal"></div>
@@ -393,7 +395,14 @@ document.addEventListener("click",e=>{if(!$("lgm").hidden&&!e.target.closest("#l
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("lgm").hidden){langMenu(false);$("lgb").focus()}});
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v,true)};
 $("zlink").onclick=()=>setView("zd",true);
-function refresh(){tick();renderNext();render();drawOpts();renderZd();drawZl()}
+function refresh(){tick();renderNext();render();drawOpts();renderZd();drawZl();drawYn()}
+/* ---- new year's calendar is in: reminders added to the phone calendar earlier end with the old year ---- */
+const SEEN=(()=>{try{return !!localStorage.getItem("zvoz_seen")}catch(e){return false}})(); /* visited before (set by the analytics script below) */
+const lsN=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
+function drawYn(){const y=YRS().pop(),e=lsN("ics_y"),b=$("ynb");
+b.hidden=lsN("yn_x")>=y||(e?e>=y:!SEEN||firstRun);if(b.hidden)return;
+$("yni").innerHTML=ic(CALP,22);$("ynt").textContent=T("yn_title",{y});$("yns").textContent=T("yn_text",{y,p:y-1});$("yngo").textContent=T("yn_btn");
+$("ynx").innerHTML=ic(XMARK,18);$("ynx").setAttribute("aria-label",T("close"))}
 function sched(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,1,0);setTimeout(()=>{refresh();sched()},t-n)}
 $("pv").onclick=()=>{cur=curFit(cur-1);selD=null;calDir=-1;render()};$("nx").onclick=()=>{cur=curFit(cur+1);selD=null;calDir=1;render()};
 $("cal").onclick=e=>{const u=e.target.closest("u.on");if(u)pickDay(u)};
@@ -402,11 +411,13 @@ $("rem").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.
 $("th").onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(m)setTheme(m,true)};
 $("next").onclick=e=>{const b=e.target.closest(".tsw button");if(!b)return;const v=b.dataset.v;kdv=v;try{localStorage.setItem("kd",v)}catch(x){}setK(v);refresh()};
 $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel[b.dataset.k]=sel[b.dataset.k]?0:1;drawOpts()};
-$("ics").onclick=()=>{if(!rs.size)return;const t=makeIcs();if(!t)return;
+$("ynx").onclick=()=>{try{localStorage.setItem("yn_x",YRS().pop())}catch(e){}drawYn()};
+$("yngo").onclick=()=>$("chips").closest(".card").scrollIntoView({behavior:"smooth",block:"center"});
+$("ics").onclick=()=>{if(!rs.size)return;const t=makeIcs();if(!t)return;try{localStorage.setItem("ics_y",YRS().pop())}catch(e){}drawYn();
 const u=URL.createObjectURL(new Blob([t],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="zvoz-odpadu-"+obec+"-"+YRS().filter(y=>y>=YR()).join("-")+".ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 applyStatic();drawLang();drawFooter();drawGuide();
 setTheme(document.documentElement.dataset.theme||"auto",false);
-setK(kdv);renderNext();render();drawOpts();initZd();drawZl();setView(location.hash=="#zberny-dvor"||location.hash=="#iny-odpad"?"zd":"zv",false);sched();
+setK(kdv);renderNext();render();drawOpts();initZd();drawZl();drawYn();setView(location.hash=="#zberny-dvor"||location.hash=="#iny-odpad"?"zd":"zv",false);sched();
 
 /* ---- colour themes (palettes): blue = original, lavender, teal; each has light and dark ---- */
 const PALS=["blue","lavender","teal"];
