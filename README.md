@@ -1,6 +1,6 @@
-# Zvoz odpadu 2026 – waste collection calendar for villages near Košice
+# Zvoz odpadu – waste collection calendar for villages near Košice
 
-A free, lightweight web app (PWA) with the 2026 KOSIT waste collection calendars for several villages in Slovakia. Each village has its own address; on the first visit without one, people pick their village and the app remembers it.
+A free, lightweight web app (PWA) with the KOSIT waste collection calendars (2026 and 2027) for several villages in Slovakia. Each village has its own address; on the first visit without one, people pick their village and the app remembers it.
 
 **Live app:** https://zvoz-odpadu.netlify.app/
 
@@ -57,14 +57,14 @@ Then open http://localhost:8000 (or http://localhost:8000/geca/).
 ## Adding a village
 
 1. Copy `obce/geca.js` (no collection yard) or `obce/cana.js` (with a yard) to `obce/<id>.js`, where `<id>` is the address, e.g. `obce/haniska.js` → `/haniska/`.
-2. Fill in the name in all three languages, the KOSIT PDF link, the collection days `D` (month → days) from the PDF, and the texts in `t`.
+2. Fill in the name in all three languages, the KOSIT PDF link for each year in `pdf`, the collection days `D` (year → month → days) from the PDF, and the texts in `t`.
 3. Add the id to `OBCE_ZOZNAM` in `obce/zoznam.js`, add `<script src="/obce/<id>.js"></script>` to `index.html` and `"/obce/<id>.js"`, `"/<id>/"` to `PRE` in `sw.js`.
 4. Optionally add `og/<id>.png` (1200×630) as the link preview.
 5. Run `node scripts/check-i18n.js`; it lists anything missing or inconsistent.
 
 ## Updating the dates for a new year
 
-Update `D` in every `obce/<id>.js` from the new KOSIT PDFs and replace the year 2026 in the code and texts.
+In every `obce/<id>.js` add a block for the new year to `D` (from the new KOSIT PDF) and its link to `pdf`. The app shows all years it has data for, so a new year can be added in December while the old one still runs; remove the old year once it is over. Titles, the month view and the footer take the year from the data, nothing else needs changing.
 
 ## License
 

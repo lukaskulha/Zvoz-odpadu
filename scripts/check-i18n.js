@@ -118,15 +118,22 @@ try {
       if (n && ic.length !== n.length) err(`${tag} other.icons has ${ic.length} items, io_t has ${n.length}`);
       for (const x of ic) if (!ICONS.includes(x)) err(`${tag} unknown icon "${x}" (use ${ICONS.join(", ")})`);
     }
-    if (!o.pdf || !/^https:\/\//.test(o.pdf)) err(`${tag} pdf must be the https link to the KOSIT calendar`);
-    for (const k of ["K", "S", "P", "L"]) {
-      const m = o.D && o.D[k];
-      if (!m) { err(`${tag} D.${k} (collection days) is missing`); continue; }
-      for (const mo in m) {
-        if (!(mo >= 1 && mo <= 12)) err(`${tag} D.${k}: month ${mo} is not 1–12`);
-        for (const d of m[mo]) { const dt = new Date(2026, mo - 1, d); if (dt.getMonth() !== mo - 1) err(`${tag} D.${k}: ${d}.${mo}. is not a valid date`); }
+    const years = Object.keys(o.D || {});
+    if (!years.length) err(`${tag} D (collection days by year) is missing`);
+    if (!o.pdf || typeof o.pdf !== "object") err(`${tag} pdf must be { <year>: "https link to the KOSIT calendar" }`);
+    for (const y of years) {
+      if (!/^20\d\d$/.test(y)) { err(`${tag} D: "${y}" is not a year`); continue; }
+      if (!o.pdf || !/^https:\/\//.test(o.pdf[y] || "")) err(`${tag} pdf.${y} must be the https link to the KOSIT calendar for ${y}`);
+      for (const k of ["K", "S", "P", "L"]) {
+        const m = o.D[y][k];
+        if (!m) { err(`${tag} D.${y}.${k} (collection days) is missing`); continue; }
+        for (const mo in m) {
+          if (!(mo >= 1 && mo <= 12)) err(`${tag} D.${y}.${k}: month ${mo} is not 1–12`);
+          for (const d of m[mo]) { const dt = new Date(+y, mo - 1, d); if (dt.getMonth() !== mo - 1) err(`${tag} D.${y}.${k}: ${d}.${mo}.${y} is not a valid date`); }
+        }
       }
     }
+    for (const y in o.pdf || {}) if (!years.includes(y)) err(`${tag} pdf.${y} has no collection days in D`);
     const t = o.t || {}, sk = t.sk || {};
     for (const k of NEED[o.info] || []) if (!(k in sk)) err(`${tag} t.sk.${k} is missing`);
     for (const l of LANGS) {
