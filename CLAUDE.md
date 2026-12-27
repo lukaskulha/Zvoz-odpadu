@@ -9,6 +9,9 @@ and writes one page per village. Netlify deploys every push to `main` automatica
 - Adding a village: copy an existing file, change everything, add the id to `OBCE_ZOZNAM`,
   add `<script src="/obce/<id>.js"></script>` to `index.html`, add `"/obce/<id>.js"` and `"/<id>/"` to `PRE` in `sw.js`,
   optionally add `og/<id>.png` (1200×630 link preview). `node scripts/check-i18n.js` reports anything missing.
+- Every village has `okres` (district, shown in brackets in the village list) and `op` (waste company: short, full, site).
+- Other companies than KOSIT: copy `obce/hviezdoslavov.js` – it explains `B` (bio), `B2` (two-day collections), `K28` + `freqSwitch`
+  (mixed waste every 4 weeks), `outBy` and `since`. Types without days (e.g. no `S`) are not shown.
 - `info: "yard"` = second tab is the collection yard (needs `yard` + `zd_*` texts), `info: "other"` = "Other waste" (needs `other` + `io_*` texts).
 - Never put village-specific data into `index.html` or `i18n.js`.
 - `xmas.js` = Christmas countdown (header + daily welcome animation, 1 Nov – 24 Dec), same as in the Home-organizer app; its texts are the `xmas_*` keys in `i18n.js`.

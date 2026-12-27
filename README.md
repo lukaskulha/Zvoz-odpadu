@@ -1,6 +1,6 @@
-# Zvoz odpadu – waste collection calendar for villages near Košice
+# Zvoz odpadu – waste collection calendar for Slovak villages
 
-A free, lightweight web app (PWA) with the KOSIT waste collection calendars (2026 and 2027) for several villages in Slovakia. Each village has its own address; on the first visit without one, people pick their village and the app remembers it.
+A free, lightweight web app (PWA) with waste collection calendars (KOSIT 2026 and 2027, Marius Pedersen 2026) for several villages in Slovakia. Each village has its own address; on the first visit without one, people pick their village and the app remembers it.
 
 **Live app:** https://zvoz-odpadu.netlify.app/
 
@@ -10,8 +10,9 @@ A free, lightweight web app (PWA) with the KOSIT waste collection calendars (202
 | Geča | https://zvoz-odpadu.netlify.app/geca/ | Other waste (Iný odpad) – Geča has no collection yard |
 | Valaliky | https://zvoz-odpadu.netlify.app/valaliky/ | Other waste (Iný odpad) – Valaliky has no collection yard |
 | Ždaňa | https://zvoz-odpadu.netlify.app/zdana/ | Collection yard (Zberný dvor) – collection point at the primary school |
+| Hviezdoslavov (Dunajská Streda district, Marius Pedersen) | https://zvoz-odpadu.netlify.app/hviezdoslavov/ | Other waste (Iný odpad) – the yard is closed for winter |
 
-> This is an unofficial, community project. It is not affiliated with the municipalities or KOSIT a.s. The dates were transcribed from the official KOSIT collection calendars (linked in each village file). If in doubt, the official calendar applies. Found a mistake? Please open an issue.
+> This is an unofficial, community project. It is not affiliated with the municipalities, KOSIT a.s. or Marius Pedersen, a.s. The dates were transcribed from the official collection calendars (linked in each village file). If in doubt, the official calendar applies. Found a mistake? Please open an issue.
 
 ## Features
 
@@ -19,6 +20,7 @@ A free, lightweight web app (PWA) with the KOSIT waste collection calendars (202
 - Days remaining until the next collection of mixed waste, glass, paper, and plastics/metals/beverage cartons, with red (today/tomorrow) and yellow (this week) warnings
 - Colour-coded monthly calendar; tap a collection day to see what goes into that bin
 - Thursday/Friday switch for mixed waste where a village has two collection days (Čaňa)
+- 2-week/4-week switch for mixed waste, garden waste, two-day collections and days with two waste types (Hviezdoslavov)
 - "Add to calendar": an `.ics` file with reminders the day before (7:00, 13:00, 19:00) and/or on the day (6:00, 7:00, 10:00)
 - What goes where, for all four waste types
 - Second tab per village: collection yard with live open/closed status (Čaňa), or how bulky, electrical, hazardous waste, textiles, oil and green waste are collected (Geča, Valaliky)
@@ -57,7 +59,7 @@ Then open http://localhost:8000 (or http://localhost:8000/geca/).
 ## Adding a village
 
 1. Copy `obce/geca.js` (no collection yard) or `obce/cana.js` (with a yard) to `obce/<id>.js`, where `<id>` is the address, e.g. `obce/haniska.js` → `/haniska/`.
-2. Fill in the name in all three languages, the KOSIT PDF link for each year in `pdf`, the collection days `D` (year → month → days) from the PDF, and the texts in `t`.
+2. Fill in the name, district (`okres`) and waste company (`op`) and the PDF link for each year in `pdf`, the collection days `D` (year → month → days) from the PDF, and the texts in `t`.
 3. Add the id to `OBCE_ZOZNAM` in `obce/zoznam.js`, add `<script src="/obce/<id>.js"></script>` to `index.html` and `"/obce/<id>.js"`, `"/<id>/"` to `PRE` in `sw.js`.
 4. Optionally add `og/<id>.png` (1200×630) as the link preview.
 5. Run `node scripts/check-i18n.js`; it lists anything missing or inconsistent.
@@ -68,4 +70,4 @@ In every `obce/<id>.js` add a block for the new year to `D` (from the new KOSIT 
 
 ## License
 
-Released under the MIT License, see [LICENSE](LICENSE). The collection schedules come from KOSIT a.s.
+Released under the MIT License, see [LICENSE](LICENSE). The collection schedules come from KOSIT a.s. and Marius Pedersen, a.s.

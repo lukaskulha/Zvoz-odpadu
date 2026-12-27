@@ -34,7 +34,7 @@ const REF = "sk";
 const LANGS = Object.keys(I18N);
 const SAME_OK = new Set(["theme_auto", "theme_label", "month_title", "locale", "zd_zip", "io_zip", "io_addr"]);
 // Keys built dynamically in code, e.g. T("type_" + k)
-const DYNAMIC_PREFIXES = ["type_", "typeFull_", "typeShort_", "guide_", "tip_", "palette_", "zd_opens_", "thu", "fri", "lang_name", "h1_", "sub_", "tab_", "doc_title"];
+const DYNAMIC_PREFIXES = ["type_", "typeFull_", "typeShort_", "guide_", "tip_", "palette_", "zd_opens_", "thu", "fri", "lang_name", "h1_", "sub_", "tab_", "doc_title", "freq_", "alert_"];
 const ALLOWED_TEXT = new Set(["‹", "›", "—"]);
 
 const errors = [];
@@ -93,6 +93,8 @@ try {
     if (!html.includes(`src="/obce/${id}.js"`)) err(`${tag} add <script src="/obce/${id}.js"></script> to index.html`);
     if (!sw.includes(`"/obce/${id}.js"`) || !sw.includes(`"/${id}/"`)) err(`${tag} add "/obce/${id}.js" and "/${id}/" to the PRE list in sw.js`);
     for (const l of LANGS) if (!o.name || !o.name[l]) err(`${tag} name.${l} is missing`);
+    for (const l of LANGS) if (!o.okres || !o.okres[l]) err(`${tag} okres.${l} (district) is missing`);
+    if (!(o.op && o.op.short && o.op.full && o.op.site)) err(`${tag} op must be { short, full, site } (waste company, website with the PDF)`);
     if (!["yard", "other"].includes(o.info)) err(`${tag} info must be "yard" or "other"`);
     if (o.info === "yard" && !(o.yard && o.yard.hours && o.yard.map && o.yard.tel)) err(`${tag} info "yard" needs yard: {hours, map, tel}`);
     if (o.info === "yard" && o.yard && o.yard.hours) for (const d in o.yard.hours) {
@@ -113,20 +115,25 @@ try {
     }
     if (o.info === "other" && !(o.other && o.other.tel && o.other.web)) err(`${tag} info "other" needs other: {tel, web}`);
     if (o.info === "other" && o.other) {
-      const ICONS = ["bulky", "dso", "elektro", "bat", "chem", "textil", "olej", "bio"];
+      const ICONS = ["bulky", "dso", "elektro", "bat", "chem", "textil", "olej", "bio", "sklo", "pneu"];
       const n = ((o.t || {}).sk || {}).io_t, ic = o.other.icons || [];
       if (n && ic.length !== n.length) err(`${tag} other.icons has ${ic.length} items, io_t has ${n.length}`);
       for (const x of ic) if (!ICONS.includes(x)) err(`${tag} unknown icon "${x}" (use ${ICONS.join(", ")})`);
     }
     const years = Object.keys(o.D || {});
     if (!years.length) err(`${tag} D (collection days by year) is missing`);
-    if (!o.pdf || typeof o.pdf !== "object") err(`${tag} pdf must be { <year>: "https link to the KOSIT calendar" }`);
+    if (!o.pdf || typeof o.pdf !== "object") err(`${tag} pdf must be { <year>: "https link to the official calendar" }`);
     for (const y of years) {
       if (!/^20\d\d$/.test(y)) { err(`${tag} D: "${y}" is not a year`); continue; }
-      if (!o.pdf || !/^https:\/\//.test(o.pdf[y] || "")) err(`${tag} pdf.${y} must be the https link to the KOSIT calendar for ${y}`);
-      for (const k of ["K", "S", "P", "L"]) {
+      if (!o.pdf || !/^https:\/\//.test(o.pdf[y] || "")) err(`${tag} pdf.${y} must be the https link to the official calendar for ${y}`);
+      // K, S, P, L are expected; a village with bio waste (B) may leave out types that are not collected from homes
+      const TY = ["K", "K28", "B", "B2", "S", "P", "L"], opt = o.D[y].B ? ["S", "P", "L"] : [];
+      for (const k of Object.keys(o.D[y])) if (!TY.includes(k)) err(`${tag} D.${y}: unknown type "${k}" (use ${TY.join(", ")})`);
+      if (o.freqSwitch && !o.D[y].K28) err(`${tag} freqSwitch needs D.${y}.K28 (days for collection every 4 weeks)`);
+      for (const [a, b] of [["K28", "K"], ["B2", "B"]]) for (const mo in o.D[y][a] || {}) for (const d of o.D[y][a][mo]) if (!((o.D[y][b] || {})[mo] || []).includes(d)) err(`${tag} D.${y}.${a}: ${d}.${mo}. is not in ${b}`);
+      for (const k of TY) {
         const m = o.D[y][k];
-        if (!m) { err(`${tag} D.${y}.${k} (collection days) is missing`); continue; }
+        if (!m) { if (["K", "S", "P", "L"].includes(k) && !opt.includes(k)) err(`${tag} D.${y}.${k} (collection days) is missing`); continue; }
         for (const mo in m) {
           if (!(mo >= 1 && mo <= 12)) err(`${tag} D.${y}.${k}: month ${mo} is not 1–12`);
           for (const d of m[mo]) { const dt = new Date(+y, mo - 1, d); if (dt.getMonth() !== mo - 1) err(`${tag} D.${y}.${k}: ${d}.${mo}.${y} is not a valid date`); }
@@ -135,6 +142,7 @@ try {
     }
     for (const y in o.pdf || {}) if (!years.includes(y)) err(`${tag} pdf.${y} has no collection days in D`);
     const t = o.t || {}, sk = t.sk || {};
+    if (years.some((y) => o.D[y].B)) for (const k of ["guide_B_yes", "guide_B_no", "tip_B"]) if (!(k in sk)) err(`${tag} t.sk.${k} is missing (needed for bio waste)`);
     for (const k of NEED[o.info] || []) if (!(k in sk)) err(`${tag} t.sk.${k} is missing`);
     for (const l of LANGS) {
       const d = t[l] || {};

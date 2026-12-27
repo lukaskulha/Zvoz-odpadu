@@ -12,6 +12,8 @@
  */
 OBCE.geca = {
   name: { sk: "Geča", hu: "Gecse", en: "Geča" },
+  okres: { sk: "Košice-okolie", hu: "Kassa-környéki", en: "Košice-okolie" },
+  op: { short: "KOSIT", full: "KOSIT a.s.", site: "kosit.sk" }, /* waste company; site = where the PDF is */
   color: "#4d8f2f",
   pdf: { /* link to the KOSIT calendar for each year in D */
     2026: "https://www.kosit.sk/wp-content/uploads/2025/12/Geca.pdf",
