@@ -146,6 +146,14 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 @keyframes in-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.in-bn,.in-bg,.in-sh,.in-mk,.in-toast,.in-ios,.in-ioc,.in-arw svg{animation:none}.in-arw.t svg{transform:rotate(180deg)}}
 
+/* ---- push notifications: switch in the reminders card ---- */
+.pu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--bd2);border-radius:12px;padding:12px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer;box-sizing:border-box}
+.pu>svg{color:var(--btn)}.pu>span{flex:1;min-width:0}.pu b{display:block;font-size:15px;line-height:1.25}.pu small{display:block;font-size:12.5px;line-height:1.4;color:var(--mut);margin-top:2px}
+.pu i{flex:none;position:relative;width:46px;height:28px;border-radius:99px;background:var(--bd2);transition:background .2s}.pu i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.pu[aria-checked="true"]{border-color:var(--btn);background:color-mix(in srgb,var(--btn) 8%,var(--card))}.pu[aria-checked="true"] i{background:var(--btn)}.pu[aria-checked="true"] i::after{transform:translateX(18px)}
+.pu[aria-busy="true"]{opacity:.7}.pu.er{border-color:var(--red)}.pup{font-size:12px;color:var(--mut);margin:8px 0 12px}
+@media (prefers-reduced-motion:reduce){.pu i,.pu i::after{transition:none}}
+
 /* ---- village (obec): button in the header, picker sheet, first-run screen ---- */
 .obb{display:inline-flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 10px 5px 8px;border:1px solid var(--bd2);border-radius:999px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.obb svg{color:var(--btn)}.obb:hover{background:var(--in)}
 .obl{display:grid;gap:8px}
@@ -174,6 +182,7 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 <div class="seg tabs" id="tabs" role="tablist" data-i18n-aria="tabs_label"><button role="tab" data-v="zv" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg><span data-i18n="tab_zv"></span><em class="tp" id="pz"></em></button><button role="tab" data-v="zd" aria-selected="false"><svg id="tzdi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><span id="tzdl"></span><em class="tp" id="pd"></em></button></div>
 <section id="v-zv">
 <div class="in-bn yn" id="ynb" role="status" hidden><span class="yn-i" id="yni"></span><div class="in-tx"><b id="ynt"></b><small id="yns"></small><button type="button" class="in-go yn-go" id="yngo"></button></div><button type="button" class="in-x" id="ynx"></button></div>
+<div class="in-bn yn" id="pnb" role="status" hidden><span class="yn-i" id="pni"></span><div class="in-tx"><b data-i18n="push_nt"></b><small data-i18n="push_ns"></small><button type="button" class="in-go yn-go" id="pngo" data-i18n="push_nb"></button></div><button type="button" class="in-x" id="pnx" data-i18n-aria="close"></button></div>
 <div class="lb" data-i18n="sec_next"></div><div class="frq" id="frq" hidden></div><div class="g" id="next"></div><p class="zfee outn" id="outn" hidden></p>
 <button class="zlink" id="zlink" type="button"></button>
 <div class="lb" data-i18n="sec_cal"></div>
@@ -182,6 +191,7 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 <div class="lb" data-i18n="sec_rem"></div>
 <div class="card"><p class="sm" data-i18n="rem_what"></p><div class="g" id="chips"></div><div class="line"></div>
 <p class="sm" data-i18n="rem_when"></p><div id="rem"></div>
+<button type="button" class="pu" id="pu" role="switch" aria-checked="false"></button><p class="pup" data-i18n="push_priv"></p>
 <button class="go" id="ics"></button><p class="hint" id="hint"></p></div>
 <div class="lb" data-i18n="sec_guide"></div><div id="guide"></div>
 </section>
@@ -225,7 +235,7 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 <script src="/obce/hviezdoslavov.js"></script>
 <script src="/xmas.js"></script>
 <script>
-const APP_VERSION="v37";
+const APP_VERSION="v38";
 const BASE_URL="https://zvoz-odpadu.netlify.app/";
 /* ---- obec (village): data comes from obce/<id>.js; the address /<id>/ opens that village ---- */
 function obFromPath(){const s=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0];return OBCE_ZOZNAM.includes(s)?s:null}
@@ -274,6 +284,7 @@ const R=[["p7","p","7:00",1440],["p13","p","13:00",1080],["p19","p","19:00",720]
 try{kdv=localStorage.getItem("kd")||"t"}catch(e){}
 if(kdv!="f"||!OB().daySwitch)kdv="t";
 try{const v=localStorage.getItem("rm");if(v!==null){const f=v.split(",").filter(x=>R.some(y=>y[0]==x));if(v===""||f.length)rs=new Set(f)}}catch(e){}
+try{(localStorage.getItem("rx")||"").split("").forEach(k=>{if(k in sel)sel[k]=0})}catch(e){} /* rx = waste types not to be reminded of */
 try{const q=new URLSearchParams(location.search),d=q.get("d"),t=q.get("t");if(OB().daySwitch&&(d=="t"||d=="f"))kdv=d;if(t!==null)for(const k in sel)sel[k]=t.includes(k)?1:0;const r=q.get("r");if(r!==null)rs=new Set(r.split(",").filter(x=>R.some(y=>y[0]==x)))}catch(e){}
 /* villages with `outBy` (bins must be out before the earliest on-the-day reminder) offer only reminders the day before */
 const RV=()=>OB().outBy?R.filter(r=>r[1]=="p"):R;
@@ -336,7 +347,7 @@ function remHTML(){const rs=RS();return [["p","rem_before"],["d","rem_on"]].filt
 function drawOpts(){let tot=0;const rs=RS(),none=!TYPES.some(k=>dates(k).some(x=>x>=t0));$("rem").innerHTML=remHTML();
 $("chips").innerHTML=TYPES.map(k=>{const c=dates(k).filter(x=>x>=t0).length;if(sel[k])tot+=c;
 return '<button class="chip" data-k="'+k+'" aria-pressed="'+!!sel[k]+'" style="--col:var(--'+k+')"><span class="dt"></span><span class="tt"><b>'+N(k)+'</b><small>'+T("left_n",{x:TP("n_collections",c)})+'</small></span>'+(sel[k]?ic(CHECK,16):"")+'</button>'}).join("");
-const ok=tot&&rs.size;const g=$("ics");g.setAttribute("aria-disabled",!ok);g.innerHTML=ic(CALP,20)+(none?T("end_btn"):!tot?T("btn_pick_type"):!rs.size?T("btn_pick_rem"):T("btn_add",{x:TP("n_collections",tot)}));$("hint").textContent=T("hint",{t:fmtT(startMin())})}
+const ok=tot&&rs.size;const g=$("ics");g.setAttribute("aria-disabled",!ok);g.innerHTML=ic(CALP,20)+(none?T("end_btn"):!tot?T("btn_pick_type"):!rs.size?T("btn_pick_rem"):T("btn_add",{x:TP("n_collections",tot)}));$("hint").textContent=T("hint",{t:fmtT(startMin())});if(window.PUSH)PUSH.changed()}
 function trg(m){if(!m)return"PT0S";const h=Math.floor(m/60),n=m%60;return"-PT"+(h?h+"H":"")+(n?n+"M":"")}
 function isDST(y,mo,da){const ls=m=>{const d=new Date(Date.UTC(y,m+1,0));d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d.getTime()},t=Date.UTC(y,mo,da);return t>=ls(2)&&t<ls(9)}
 function utc(d,min){const y=d.getFullYear(),mo=d.getMonth(),da=d.getDate();return new Date(Date.UTC(y,mo,da,0,min-(isDST(y,mo,da)?120:60))).toISOString().replace(/[-:]|\.\d+/g,"")}
@@ -420,6 +431,7 @@ function refresh(){tick();renderNext();render();drawOpts();renderZd();drawZl();d
 const SEEN=(()=>{try{return !!localStorage.getItem("zvoz_seen")}catch(e){return false}})(); /* visited before (set by the analytics script below) */
 const lsN=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
 function drawYn(){const y=YRS().pop(),e=lsN("ics_y"),b=$("ynb");
+if(window.PUSH&&PUSH.banner()){b.hidden=true;return} /* one banner at a time; with notifications on, the new dates come by themselves */
 b.hidden=y<=(OB().since||0)||lsN("yn_x")>=y||(e?e>=y:!SEEN||firstRun);if(b.hidden)return;
 $("yni").innerHTML=ic(CALP,22);$("ynt").textContent=T("yn_title",{y});$("yns").textContent=T("yn_text",{y,p:y-1});$("yngo").textContent=T("yn_btn");
 $("ynx").innerHTML=ic(XMARK,18);$("ynx").setAttribute("aria-label",T("close"))}
@@ -431,7 +443,7 @@ $("rem").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.
 $("th").onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(m)setTheme(m,true)};
 $("next").onclick=e=>{const b=e.target.closest(".tsw button");if(!b)return;const v=b.dataset.v;kdv=v;try{localStorage.setItem("kd",v)}catch(x){}setK(v);refresh()};
 $("frq").onclick=e=>{const b=e.target.closest("button[data-f]");if(!b)return;kfr=b.dataset.f;try{localStorage.setItem("kf",kfr)}catch(x){}D=flat();KT=D.K;setK(kdv);selD=null;refresh();drawObec()};
-$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel[b.dataset.k]=sel[b.dataset.k]?0:1;drawOpts()};
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel[b.dataset.k]=sel[b.dataset.k]?0:1;try{localStorage.setItem("rx",Object.keys(sel).filter(k=>!sel[k]).join(""))}catch(x){}drawOpts()};
 $("ynx").onclick=()=>{try{localStorage.setItem("yn_x",YRS().pop())}catch(e){}drawYn()};
 $("yngo").onclick=()=>$("chips").closest(".card").scrollIntoView({behavior:"smooth",block:"center"});
 $("ics").onclick=()=>{if(!RS().size)return;const t=makeIcs();if(!t)return;try{localStorage.setItem("ics_y",YRS().pop())}catch(e){}drawYn();
@@ -524,6 +536,49 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("obsh").hidden)ob
 drawObec();drawIo();XMAS.header();if(firstRun)welcome(true);else XMAS.maybeSplash();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+/* ---- push notifications: sent by netlify/functions/push-send.mjs, this part turns them on/off and keeps the choices in sync ---- */
+window.PUSH=(()=>{const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}return null};
+const API="/api/push",can="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+let on=can&&ls("push")=="1"&&Notification.permission=="granted",busy=false,err="",tm=0;
+const home=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+/* iPhone and iPad allow notifications only in the app on the home screen, Facebook's browser never */
+const needInst=()=>!can&&!home()&&["ios","ios26","ipad","inapp"].includes(instMode());
+const wait=(p,ms)=>Promise.race([p,new Promise((_,x)=>setTimeout(()=>x(new Error("timeout")),ms))]);
+async function call(method,body){const r=await wait(fetch(API,{method,headers:{"content-type":"application/json"},body:body&&JSON.stringify(body)}),15000);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+const reg=()=>wait(navigator.serviceWorker.ready,10000);
+/* what the server was last told; a new month sends it again, in case the server lost it */
+const sig=s=>JSON.stringify(prefs())+new Date().toISOString().slice(0,7)+s.endpoint.slice(-24);
+const prefs=()=>({obec,lang,t:TYPES.filter(k=>sel[k]),r:[...RS()],kd:kdv,kf:kfr});
+async function subscribe(){const g=await reg(),{key}=await call("GET");let s=await g.pushManager.getSubscription();
+if(s){const o=s.options&&s.options.applicationServerKey,b=o&&btoa(String.fromCharCode(...new Uint8Array(o))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");if(b&&b!=key){await s.unsubscribe();s=null}}
+return s||g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}
+async function save(s,hi){const g=sig(s);await call("POST",{sub:s.toJSON(),...prefs(),...(hi?{hi:1}:{})});ls("pushs",g)}
+async function turnOn(){if(busy)return;err="";
+/* the permission question has to come first, straight from the tap (iPhone) */
+const ask=Notification.requestPermission();busy=true;draw();
+try{const p=await ask;if(p!="granted"){if(p=="denied")err="push_denied";return}
+await save(await subscribe(),true);on=true;ls("push","1");toast(T("push_done"));gcEv("push-zapnute","Push upozornenia zapnute")}
+catch(e){err="push_err";try{console.warn("push",e)}catch(x){}}
+finally{busy=false;draw();drawYn()}}
+async function turnOff(){if(busy)return;busy=true;err="";draw();
+try{const s=await(await reg()).pushManager.getSubscription();if(s){await call("DELETE",{endpoint:s.endpoint});await s.unsubscribe()}
+on=false;ls("push",null);ls("pushs",null);toast(T("push_undone"));gcEv("push-vypnute","Push upozornenia vypnute")}
+catch(e){err="push_err"}finally{busy=false;draw();drawYn()}}
+/* village, language, types or times changed (or a new month began): tell the server */
+async function sync(){if(!on||busy)return;try{const s=await(await reg()).pushManager.getSubscription();if(!s||ls("pushs")!=sig(s))await save(await subscribe())}catch(e){}}
+function draw(){const b=$("pu"),inst=needInst(),rs=RS();let t;
+if(busy)t=T("push_busy");else if(err)t=T(err);else if(inst)t=T("push_inst");else if(!can)t=T("push_old");else if(Notification.permission=="denied")t=T("push_denied");
+else if(on)t=!TYPES.some(k=>sel[k])?T("btn_pick_type"):!rs.size?T("btn_pick_rem"):T("push_on",{x:R.filter(r=>rs.has(r[0])).map(r=>T(r[1]=="p"?"rem_before":"rem_on")+" "+r[2]).join(" · ")});else t=T("push_off");
+b.className="pu"+(err?" er":"");b.setAttribute("aria-checked",on);b.setAttribute("aria-busy",busy);b.disabled=!can&&!inst;
+b.innerHTML=ic(BELL,22)+'<span><b>'+T("push_title")+'</b><small>'+t+'</small></span>'+(b.disabled?"":'<i aria-hidden="true"></i>');
+$("pnb").hidden=!can||!home()||on||busy||firstRun||Notification.permission=="denied"||!!ls("pn_x")}
+function changed(){draw();clearTimeout(tm);if(on)tm=setTimeout(sync,1500)}
+$("pni").innerHTML=ic(BELL,22);$("pnx").innerHTML=ic(XMARK,18);
+$("pu").onclick=()=>needInst()?instGo():on?turnOff():turnOn();
+$("pnx").onclick=()=>{ls("pn_x","1");draw();drawYn()};
+$("pngo").onclick=()=>{turnOn();$("pu").scrollIntoView({behavior:"smooth",block:"center"})};
+return {changed,banner:()=>on||!$("pnb").hidden}})();
+PUSH.changed();drawYn();
 </script><script>
 (function(){var st=false;try{st=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}if(!st)return;
 var el=document.createElement("div");el.className="ptr";el.setAttribute("role","status");document.body.appendChild(el);

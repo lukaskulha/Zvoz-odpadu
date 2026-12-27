@@ -1,0 +1,17 @@
+{
+  "name": "zvoz-odpadu",
+  "private": true,
+  "description": "Dependencies of the push notification functions (netlify/functions); the app itself has none",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check-i18n.js",
+    "build": "node scripts/build.js",
+    "test": "node scripts/check-i18n.js && node scripts/build.js && node --test scripts/push.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "web-push": "^4.0.0"
+  }
+}

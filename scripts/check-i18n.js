@@ -32,9 +32,9 @@ const js = JS_FILES.map((f) => fs.readFileSync(path.join(root, f), "utf8")).join
 
 const REF = "sk";
 const LANGS = Object.keys(I18N);
-const SAME_OK = new Set(["theme_auto", "theme_label", "month_title", "locale", "zd_zip", "io_zip", "io_addr"]);
+const SAME_OK = new Set(["theme_auto", "theme_label", "month_title", "locale", "zd_zip", "io_zip", "io_addr", "push_body"]);
 // Keys built dynamically in code, e.g. T("type_" + k)
-const DYNAMIC_PREFIXES = ["type_", "typeFull_", "typeShort_", "guide_", "tip_", "palette_", "zd_opens_", "thu", "fri", "lang_name", "h1_", "sub_", "tab_", "doc_title", "freq_", "alert_"];
+const DYNAMIC_PREFIXES = ["type_", "typeFull_", "typeShort_", "guide_", "tip_", "palette_", "zd_opens_", "thu", "fri", "lang_name", "h1_", "sub_", "tab_", "doc_title", "freq_", "alert_", "push_"];
 const ALLOWED_TEXT = new Set(["‹", "›", "—"]);
 
 const errors = [];

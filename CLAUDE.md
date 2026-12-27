@@ -1,7 +1,7 @@
 # Zvoz odpadu (Čaňa, Geča, …) – rules for changes
 
-One static PWA for several villages. No framework; `scripts/build.js` only copies files into `dist/`
-and writes one page per village. Netlify deploys every push to `main` automatically.
+One static PWA for several villages. No framework; `scripts/build.js` only copies files into `dist/`,
+writes one page per village and `push/data.mjs` for the push notification functions. Netlify deploys every push to `main` automatically.
 
 ## Villages
 - Each village is one file `obce/<id>.js` (dates, PDF link, second tab, village-specific texts in sk/hu/en).
@@ -16,6 +16,14 @@ and writes one page per village. Netlify deploys every push to `main` automatica
 - Never put village-specific data into `index.html` or `i18n.js`.
 - `xmas.js` = Christmas countdown (header + daily welcome animation, 1 Nov – 24 Dec), same as in the Home-organizer app; its texts are the `xmas_*` keys in `i18n.js`.
   Other scripts that call `T()` must be listed in `JS_FILES` in `scripts/check-i18n.js`.
+
+## Push notifications
+- App side: `PUSH` in `index.html` (switch in the reminders card) and the handlers at the end of `sw.js`.
+- Server side: `netlify/functions/push.mjs` (`/api/push`, on/off and choices), `push-send.mjs` (schedule), logic in `push/core.mjs`,
+  storage and sending in `push/server.mjs`. Subscriptions and the VAPID key pair live in the Netlify Blobs store `push`; never commit or log keys.
+- Dates and texts come from `obce/*.js` and `i18n.js` via the generated `push/data.mjs` (not committed); a text the server needs must be listed in `PUSH_KEYS` in `scripts/build.js`.
+- Reminder times are defined twice: `R` in `index.html` and `REM` in `push/core.mjs`; a new hour also needs its two UTC hours in the `push-send.mjs` schedule.
+- `npm test` runs the check, the build and `scripts/push.test.mjs`. Only these functions use npm packages, the app itself has none.
 
 ## Translations (SK, HU, EN) – mandatory
 - All user-visible text lives in `i18n.js` (`sk` is the reference) or, if it differs per village, in `obce/<id>.js` → `t`.
