@@ -10,7 +10,7 @@ const fake = {
   I18N: data.I18N,
   OBCE: {
     a: { name: { sk: "Aaa" }, D: { 2026: D, 2027: D }, daySwitch: true, t: T },
-    b: { name: { sk: "Bbb" }, D: { 2027: { K: { 1: [7, 21] }, K28: { 1: [21] }, B: { 1: [13] }, B2: { 1: [13] } } }, freqSwitch: true, outBy: 300, t: data.OBCE.hviezdoslavov.t },
+    b: { name: { sk: "Bbb" }, D: { 2027: { K: { 1: [7, 21] }, K28: { 1: [21] }, K6: { 1: [7] }, B: { 1: [13] }, B2: { 1: [13] } } }, freqSwitch: true, outBy: 300, t: data.OBCE.hviezdoslavov.t },
   },
 };
 const sub = (n) => ({ endpoint: "https://fcm.googleapis.com/fcm/send/" + n, keys: { p256dh: "B".repeat(87), auth: "a".repeat(22) } });
@@ -49,6 +49,8 @@ test("every 4 weeks, two-day bio, bins out before 5:00", () => {
   const b = (o) => rec({ obec: "b", ...o });
   assert.equal(message(fake, b({ kf: "28" }), at("2027-01-06T18:00:00Z")[0]), null);
   assert.ok(message(fake, b({ kf: "28" }), at("2027-01-20T18:00:00Z")[0]));
+  assert.ok(message(fake, b({ kf: "6" }), at("2027-01-06T18:00:00Z")[0]));
+  assert.equal(message(fake, b({ kf: "6" }), at("2027-01-20T18:00:00Z")[0]), null);
   assert.match(message(fake, b(), at("2027-01-12T18:00:00Z")[0]).body, /13\. 1\..*14\. 1\./);
   assert.equal(message(fake, b(), at("2027-01-07T06:00:00Z").find((x) => x.id === "d7")), null);
 });

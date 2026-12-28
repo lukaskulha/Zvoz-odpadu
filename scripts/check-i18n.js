@@ -127,10 +127,10 @@ try {
       if (!/^20\d\d$/.test(y)) { err(`${tag} D: "${y}" is not a year`); continue; }
       if (!o.pdf || !/^https:\/\//.test(o.pdf[y] || "")) err(`${tag} pdf.${y} must be the https link to the official calendar for ${y}`);
       // K, S, P, L are expected; a village with bio waste (B) may leave out types that are not collected from homes
-      const TY = ["K", "K28", "B", "B2", "S", "P", "L"], opt = o.D[y].B ? ["S", "P", "L"] : [];
+      const TY = ["K", "K28", "K6", "B", "B2", "S", "P", "L"], opt = o.D[y].B ? ["S", "P", "L"] : [];
       for (const k of Object.keys(o.D[y])) if (!TY.includes(k)) err(`${tag} D.${y}: unknown type "${k}" (use ${TY.join(", ")})`);
       if (o.freqSwitch && !o.D[y].K28) err(`${tag} freqSwitch needs D.${y}.K28 (days for collection every 4 weeks)`);
-      for (const [a, b] of [["K28", "K"], ["B2", "B"]]) for (const mo in o.D[y][a] || {}) for (const d of o.D[y][a][mo]) if (!((o.D[y][b] || {})[mo] || []).includes(d)) err(`${tag} D.${y}.${a}: ${d}.${mo}. is not in ${b}`);
+      for (const [a, b] of [["K28", "K"], ["K6", "K"], ["B2", "B"]]) for (const mo in o.D[y][a] || {}) for (const d of o.D[y][a][mo]) if (!((o.D[y][b] || {})[mo] || []).includes(d)) err(`${tag} D.${y}.${a}: ${d}.${mo}. is not in ${b}`);
       for (const k of TY) {
         const m = o.D[y][k];
         if (!m) { if (["K", "S", "P", "L"].includes(k) && !opt.includes(k)) err(`${tag} D.${y}.${k} (collection days) is missing`); continue; }
@@ -139,6 +139,12 @@ try {
           for (const d of m[mo]) { const dt = new Date(+y, mo - 1, d); if (dt.getMonth() !== mo - 1) err(`${tag} D.${y}.${k}: ${d}.${mo}.${y} is not a valid date`); }
         }
       }
+    }
+    // until = last day of a calendar that does not cover its whole last year
+    if (o.until !== undefined) {
+      const last = years.map(Number).sort((a, b) => a - b).pop(), [uy, um, ud] = String(o.until).split("-").map(Number);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(o.until) || uy !== last || (um === 12 && ud === 31)) err(`${tag} until must be a date "YYYY-MM-DD" within ${last}, before its last day (remove it when the whole year is in D)`);
+      else for (const k in o.D[last]) for (const mo in o.D[last][k]) for (const d of o.D[last][k][mo]) if (+mo > um || (+mo === um && d > ud)) err(`${tag} D.${last}.${k}: ${d}.${mo}. is after until (${o.until})`);
     }
     for (const y in o.pdf || {}) if (!years.includes(y)) err(`${tag} pdf.${y} has no collection days in D`);
     const t = o.t || {}, sk = t.sk || {};

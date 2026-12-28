@@ -4,11 +4,14 @@
  *
  *  D      K   = mixed waste, every 2 weeks (all grey days)
  *         K28 = mixed waste, every 4 weeks (grey days with a WHITE number; the household chooses, see freqSwitch)
+ *         K6  = mixed waste, 6 times a year (grey days with a RED number; new from 7 January 2027)
  *         B   = garden/bio waste (brown), P = paper (blue), L = plastics, metals, cartons (yellow, "trojzber")
  *         B2  = first days of two-day bio collections (brown pairs with WHITE numbers): the bin must be out on the
  *               first day and is emptied once in the two days; B lists only the first day
  *         No S: glass is not collected from homes, it goes into containers in the streets (see io_d).
  *         Days are for 120 l and 240 l bins; 1100 l containers of apartment blocks have their own days.
+ *  until  last day of the published calendar when it does not cover the whole last year in D (2027: first half only);
+ *         when the second half is out, add its days to 2027 and remove `until`
  *  outBy  bins must be out by this time (minutes after midnight), so reminders are only offered for the day before
  *  since  first year this village is in the app (no "new calendar" banner for it)
  *  info   "other" = second tab is "Other waste", needs `other` and io_* texts
@@ -20,9 +23,11 @@ OBCE.hviezdoslavov = {
   op: { short: "Marius Pedersen", full: "Marius Pedersen, a.s.", site: "hviezdoslavov.sk" },
   color: "#0f7f86",
   pdf: { /* link to the official calendar for each year in D */
-    2026: "https://www.hviezdoslavov.sk/data/page/hviezdoslavov.sk/3007/harmonogram-vyvozu-odpadov-na-rok-2026.pdf"
+    2026: "https://www.hviezdoslavov.sk/data/page/hviezdoslavov.sk/3007/harmonogram-vyvozu-odpadov-na-rok-2026.pdf",
+    2027: "https://www.hviezdoslavov.sk/data/news_files/hviezdoslavov.sk/147076/harmonogram-vyvozu-odpadov-obec-hviezdoslavov-120l-240l-nadoby-i-polrok-2027.pdf"
   },
   since: 2026,
+  until: "2027-06-30",
   outBy: 300,
   daySwitch: false,
   freqSwitch: true,
@@ -40,6 +45,14 @@ OBCE.hviezdoslavov = {
       B2: {2:[25],5:[13],10:[28],11:[11]},
       P: {1:[7],3:[4],4:[1],5:[6],6:[3],7:[1],9:[2],10:[7],12:[2]},
       L: {1:[21],2:[18],3:[18],4:[22],5:[20],6:[17],7:[15],8:[19],9:[16],10:[21],11:[18],12:[16]}
+    },
+    2027: {
+      K: {1:[7,21],2:[4,18],3:[4,18],4:[1,15,29],5:[13,27],6:[10,24]},
+      K28: {1:[7],2:[4],3:[4],4:[1,29],5:[27],6:[24]},
+      K6: {2:[18],4:[15],6:[10]},
+      B: {2:[11],3:[11,25],4:[8,22],5:[6,20],6:[3,17]},
+      P: {1:[6],2:[3],3:[3],4:[7],5:[5],6:[2]},
+      L: {1:[27],2:[24],3:[24],4:[21],5:[19],6:[16,30]}
     }
   },
   t: {
@@ -56,7 +69,7 @@ OBCE.hviezdoslavov = {
       tip_K: "Vykladajte len v termínoch svojej frekvencie. Vývoz navyše vám obec doúčtuje.",
       tip_B: "Patrí do hnedej nádoby. Zvyšky jedla sem nepatria, tie sa zbierajú osobitne každú stredu.",
       tip_P: "Papier patrí do modrej nádoby, krabice poskladajte alebo roztrhajte.",
-      tip_L: "Vrecia musia byť žlté a priehľadné. Čierne a nepriehľadné neodvezú.",
+      tip_L: "Vyložte len vrecia, z nádob plasty nevyvezú. Vrecia musia byť žlté a priehľadné, čierne neodvezú.",
       io_badge: "Zbery v obci",
       io_link: "sklo, kuchynský, elektro, objemný…",
       io_none: "Zberný dvor je cez zimu zatvorený",
@@ -95,7 +108,7 @@ OBCE.hviezdoslavov = {
       tip_K: "Csak a saját gyakoriságának megfelelő napokon tegye ki. A pluszürítést a község utólag kiszámlázza.",
       tip_B: "A barna edénybe való. Az ételmaradék nem ide tartozik, azt külön gyűjtik minden szerdán.",
       tip_P: "A papír a kék edénybe való, a dobozokat hajtsa össze vagy tépje szét.",
-      tip_L: "A zsáknak sárgának és átlátszónak kell lennie. A fekete és nem átlátszó zsákokat nem viszik el.",
+      tip_L: "Csak zsákot tegyen ki, az edényekből nem ürítik ki. A zsáknak sárgának és átlátszónak kell lennie, a feketét nem viszik el.",
       io_badge: "Gyűjtések",
       io_link: "üveg, konyhai, elektronika, lom…",
       io_none: "A hulladékudvar télen zárva van",
@@ -134,7 +147,7 @@ OBCE.hviezdoslavov = {
       tip_K: "Put it out only on the days for your chosen frequency. The village charges for extra collections.",
       tip_B: "Goes into the brown bin. Leftover food does not belong here; it is collected separately every Wednesday.",
       tip_P: "Paper goes into the blue bin; fold or tear up boxes.",
-      tip_L: "Bags must be yellow and see-through. Black and opaque bags will not be taken.",
+      tip_L: "Put out bags only, bins will not be emptied. Bags must be yellow and see-through; black ones will not be taken.",
       io_badge: "Collections",
       io_link: "glass, kitchen, electrical, bulky…",
       io_none: "The recycling yard is closed for winter",

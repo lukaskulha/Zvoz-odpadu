@@ -11,6 +11,7 @@ export const TZ = "Europe/Bratislava";
 /* the same reminders as R in index.html: day before / on the day, hour in Slovak time */
 export const REM = { p7: ["p", 7], p13: ["p", 13], p19: ["p", 19], d6: ["d", 6], d7: ["d", 7], d10: ["d", 10] };
 const TYPES = ["K", "B", "S", "P", "L"];
+const FREQ = { 14: "K", 28: "K28", 6: "K6" }; // KF in index.html
 /* push services of the browsers; anything else is refused, so the function cannot be made to call other servers */
 const HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^([a-z0-9-]+\.)*push\.apple\.com$/, /^([a-z0-9-]+\.)*notify\.windows\.com$/];
 
@@ -44,16 +45,16 @@ export function record(data, body) {
     e: body.sub.endpoint, k: { p256dh: body.sub.keys.p256dh, auth: body.sub.keys.auth },
     obec: body.obec, lang: Object.hasOwn(data.I18N, String(body.lang)) ? body.lang : "sk",
     t: list(body.t, TYPES), r: list(body.r, Object.keys(REM)),
-    kd: body.kd === "f" ? "f" : "t", kf: body.kf === "28" ? "28" : "14",
+    kd: body.kd === "f" ? "f" : "t", kf: Object.hasOwn(FREQ, String(body.kf)) ? body.kf : "14",
   };
 }
 
 const has = (o, k, t) => ((((o.D[t.getUTCFullYear()] || {})[k] || {})[t.getUTCMonth() + 1]) || []).includes(t.getUTCDate());
-/* types collected in the village on day t for a household (kd = Thursday/Friday street, kf = every 14/28 days) */
+/* types collected in the village on day t for a household (kd = Thursday/Friday street, kf = every 14/28 days or 6 times a year) */
 export function typesOn(o, t, { kd, kf }) {
   return TYPES.filter((k) => {
     if (k !== "K") return has(o, k, t);
-    return has(o, o.freqSwitch && kf === "28" ? "K28" : "K", o.daySwitch && kd === "f" ? addDays(t, -1) : t);
+    return has(o, o.freqSwitch ? FREQ[kf] : "K", o.daySwitch && kd === "f" ? addDays(t, -1) : t);
   });
 }
 /* can anyone in the village have a collection on day t? (saves reading the subscriptions) */

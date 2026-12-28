@@ -1,6 +1,6 @@
 # Zvoz odpadu – waste collection calendar for Slovak villages
 
-A free, lightweight web app (PWA) with waste collection calendars (KOSIT 2026 and 2027, Marius Pedersen 2026) for several villages in Slovakia. Each village has its own address; on the first visit without one, people pick their village and the app remembers it.
+A free, lightweight web app (PWA) with waste collection calendars (KOSIT 2026 and 2027, Marius Pedersen 2026 and first half of 2027) for several villages in Slovakia. Each village has its own address; on the first visit without one, people pick their village and the app remembers it.
 
 **Live app:** https://zvoz-odpadu.netlify.app/
 
@@ -20,7 +20,7 @@ A free, lightweight web app (PWA) with waste collection calendars (KOSIT 2026 an
 - Days remaining until the next collection of mixed waste, glass, paper, and plastics/metals/beverage cartons, with red (today/tomorrow) and yellow (this week) warnings
 - Colour-coded monthly calendar; tap a collection day to see what goes into that bin
 - Thursday/Friday switch for mixed waste where a village has two collection days (Čaňa)
-- 2-week/4-week switch for mixed waste, garden waste, two-day collections and days with two waste types (Hviezdoslavov)
+- Switch for how often mixed waste is collected (every 2 weeks, every 4 weeks, 6 times a year), garden waste, two-day collections and days with two waste types (Hviezdoslavov)
 - Push notifications from the app on the home screen (Android, iPhone/iPad from iOS 16.4, desktop browsers): the day before and/or on the day, for the chosen waste types; new dates are picked up automatically
 - "Add to calendar": an `.ics` file with reminders the day before (7:00, 13:00, 19:00) and/or on the day (6:00, 7:00, 10:00)
 - What goes where, for all four waste types
@@ -70,7 +70,7 @@ Then open http://localhost:8000 (or http://localhost:8000/geca/). Turning notifi
 
 ## Updating the dates for a new year
 
-In every `obce/<id>.js` add a block for the new year to `D` (from the new KOSIT PDF) and its link to `pdf`. The app shows all years it has data for, so a new year can be added in December while the old one still runs; remove the old year once it is over. Titles, the month view and the footer take the year from the data, nothing else needs changing.
+In every `obce/<id>.js` add a block for the new year to `D` (from the new KOSIT PDF) and its link to `pdf`. The app shows all years it has data for, so a new year can be added in December while the old one still runs; remove the old year once it is over. If only a part of the year is published, set `until` to its last day; the app then says that later dates are not known yet. Titles, the month view and the footer take the year from the data, nothing else needs changing.
 
 ## License
 
