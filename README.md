@@ -10,6 +10,7 @@ A free, lightweight web app (PWA) with waste collection calendars (KOSIT 2026 an
 | Geča | https://zvoz-odpadu.netlify.app/geca/ | Other waste (Iný odpad) – Geča has no collection yard |
 | Valaliky | https://zvoz-odpadu.netlify.app/valaliky/ | Other waste (Iný odpad) – Valaliky has no collection yard |
 | Ždaňa | https://zvoz-odpadu.netlify.app/zdana/ | Collection yard (Zberný dvor) – collection point at the primary school |
+| Trstené pri Hornáde | https://zvoz-odpadu.netlify.app/trstene-pri-hornade/ | Other waste (Iný odpad) – collected on dates set by the village (2027 calendar only) |
 | Hviezdoslavov (Dunajská Streda district, Marius Pedersen) | https://zvoz-odpadu.netlify.app/hviezdoslavov/ | Other waste (Iný odpad) – the yard is closed for winter |
 
 > This is an unofficial, community project. It is not affiliated with the municipalities, KOSIT a.s. or Marius Pedersen, a.s. The dates were transcribed from the official collection calendars (linked in each village file). If in doubt, the official calendar applies. Found a mistake? Please open an issue.
@@ -24,7 +25,7 @@ A free, lightweight web app (PWA) with waste collection calendars (KOSIT 2026 an
 - Push notifications from the app on the home screen (Android, iPhone/iPad from iOS 16.4, desktop browsers): the day before and/or on the day, for the chosen waste types; new dates are picked up automatically
 - "Add to calendar": an `.ics` file with reminders the day before (7:00, 13:00, 19:00) and/or on the day (6:00, 7:00, 10:00)
 - What goes where, for all four waste types
-- Second tab per village: collection yard with live open/closed status (Čaňa), or how bulky, electrical, hazardous waste, textiles, oil and green waste are collected (Geča, Valaliky)
+- Second tab per village: collection yard with live open/closed status (Čaňa), or how bulky, electrical, hazardous waste, textiles, oil and green waste are collected (Geča, Valaliky, Trstené pri Hornáde)
 - Christmas countdown from 1 November to 24 December: a gift with the days left and falling snow in the header, and once a day a short welcome animation (Santa, an elf and a reindeer); tap the gift to replay it
 - Light/dark theme and three colour themes, Slovak, Hungarian and English
 - Installable on the home screen (one tap on Android, step-by-step guide on iPhone/iPad and in Facebook), works offline

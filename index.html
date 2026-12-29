@@ -232,10 +232,11 @@ footer{margin-top:22px;font-size:13px;color:var(--mut)}footer a{color:var(--btn)
 <script src="/obce/geca.js"></script>
 <script src="/obce/valaliky.js"></script>
 <script src="/obce/zdana.js"></script>
+<script src="/obce/trstene-pri-hornade.js"></script>
 <script src="/obce/hviezdoslavov.js"></script>
 <script src="/xmas.js"></script>
 <script>
-const APP_VERSION="v39";
+const APP_VERSION="v40";
 const BASE_URL="https://zvoz-odpadu.netlify.app/";
 /* ---- obec (village): data comes from obce/<id>.js; the address /<id>/ opens that village ---- */
 function obFromPath(){const s=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0];return OBCE_ZOZNAM.includes(s)?s:null}
